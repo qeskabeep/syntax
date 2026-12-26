@@ -188,3 +188,6 @@ git.zip
 # Syntax brand images
 !assets/banner.png
 !assets/syntax.png
+!assets/emoji/
+!assets/emoji/*.webp
+!assets/emoji/*.png

@@ -186,3 +186,4 @@ python3 -m syntax
 |------|------|
 | Repository and questions | [github.com/qeskabeep/syntax](https://github.com/qeskabeep/syntax) |
 | Bugs and ideas | [Issues](https://github.com/qeskabeep/syntax/issues) |
+| Brand emoji | [`assets/emoji`](assets/emoji) (15 brand + 8 topic icons, `tools/make_emoji.py`) |

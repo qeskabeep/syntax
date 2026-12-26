@@ -186,3 +186,4 @@ sudo apt update ; sudo apt upgrade -y ; sudo apt install -y python3 python3-venv
 |------|------|
 | Репозиторий и вопросы | [github.com/qeskabeep/syntax](https://github.com/qeskabeep/syntax) |
 | Ошибки и идеи | [Issues](https://github.com/qeskabeep/syntax/issues) |
+| Эмодзи | [`assets/emoji`](assets/emoji) (15 брендовых + 8 для топиков, `tools/make_emoji.py`) |
