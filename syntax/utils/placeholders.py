@@ -1,4 +1,5 @@
 # ©️ Codrago, 2024-2030
+# ©️ qeska, 2026-2036
 # This file is a part of Syntax Userbot
 # 🌐 https://github.com/qeskabeep/syntax
 # You can redistribute it and/or modify it under the terms of the GNU AGPLv3
