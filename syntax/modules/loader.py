@@ -556,7 +556,7 @@ class LoaderMod(loader.Module):
                 description = utils.escape_html(inspect.getdoc(module) or "")
                 if description:
                     parts.append(
-                        '<p><i><tg-emoji emoji-id="5879813604068298387">ℹ️</tg-emoji> '
+                        '<p><i><tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> '
                         + description.replace("\n", "<br/>") + "</i></p>"
                         if rich else "\n\n" + description
                     )
@@ -1184,7 +1184,7 @@ class LoaderMod(loader.Module):
                         await utils.answer(
                             message,
                             (
-                                "<tg-emoji emoji-id=5287372146039861774>❌</tg-emoji>"
+                                "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji>"
                                 f" <b>{utils.escape_html(str(e))}</b>"
                             ),
                         )
@@ -1281,7 +1281,7 @@ class LoaderMod(loader.Module):
                         await utils.answer(
                             message,
                             (
-                                "<tg-emoji emoji-id=5287372146039861774>❌</tg-emoji>"
+                                "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji>"
                                 f" <b>{utils.escape_html(str(e))}</b>"
                             ),
                         )
@@ -1312,7 +1312,7 @@ class LoaderMod(loader.Module):
                     await utils.answer(
                         message,
                         (
-                            "<tg-emoji emoji-id=5287372146039861774>❌</tg-emoji>"
+                            "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji>"
                             f" <b>{utils.escape_html(str(e))}</b>"
                         ),
                     )
@@ -1412,7 +1412,7 @@ class LoaderMod(loader.Module):
 
         if instance.__doc__:
             mod_doc += (
-                "<i>\n<tg-emoji emoji-id=5879813604068298387>ℹ️</tg-emoji>"
+                "<i>\n<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji>"
                 f" {utils.escape_html(inspect.getdoc(instance))}</i>\n\n"
             )
 
@@ -2170,14 +2170,14 @@ class LoaderMod(loader.Module):
                     "text": self.strings["module_update_yes"],
                     "callback": self._accept_module_update,
                     "args": (token, False),
-                    "emoji_id": "5899757765743615694",
+                    "emoji_id": "5008179613734537681",
                     "style": "success",
                 },
                 {
                     "text": self.strings["module_update_no"],
                     "callback": self._decline_module_update,
                     "args": (token,),
-                    "emoji_id": "5872829476143894491",
+                    "emoji_id": "5008047075338750224",
                     "style": "danger",
                 },
             ],
@@ -2186,14 +2186,14 @@ class LoaderMod(loader.Module):
                     "text": self.strings["module_update_always"],
                     "callback": self._accept_module_update,
                     "args": (token, True),
-                    "emoji_id": "5879883461711367869",
+                    "emoji_id": "5008179613734537681",
                     "style": "primary",
                 },
                 {
                     "text": self.strings["module_update_ignore"],
                     "callback": self._ignore_module_update,
                     "args": (token,),
-                    "emoji_id": "5872829476143894491",
+                    "emoji_id": "5008047075338750224",
                     "style": "primary",
                 },
             ],

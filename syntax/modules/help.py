@@ -224,7 +224,7 @@ class Help(loader.Module):
         cmds = ""
         if module.__doc__:
             reply += (
-                "\n<i><tg-emoji emoji-id=5879813604068298387>ℹ️</tg-emoji> "
+                "\n<i><tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> "
                 + utils.escape_html(inspect.getdoc(module))
                 + "\n</i>"
             )

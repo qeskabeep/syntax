@@ -10,7 +10,7 @@
   </p>
 </div>
 
-> **Syntax** — это [Heroku Userbot](https://github.com/Heroku-userbot/Heroku) (автор [Codrago](https://github.com/coddrago)) с новым именем и оформлением. Ядро и модули те же. Брендовые премиум-эмодзи заменены на символ ✦, а все картинки и ссылки ведут в этот репозиторий.
+> **Syntax** — это [Heroku Userbot](https://github.com/Heroku-userbot/Heroku) (автор [Codrago](https://github.com/coddrago)) с новым именем и оформлением. Ядро и модули те же. Брендовые премиум-эмодзи заменены на звёздочку из пака Syntax, а все картинки и ссылки ведут в этот репозиторий.
 
 ---
 

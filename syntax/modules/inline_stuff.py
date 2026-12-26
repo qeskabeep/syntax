@@ -145,7 +145,7 @@ class InlineStuff(loader.Module):
                                 {
                                     "text": "GitHub",
                                     "url": "https://github.com/qeskabeep/syntax",
-                                    "emoji_id": "5231065262228250587",
+                                    "emoji_id": "5008555535042086914",
                                 }
                             ],
                             [

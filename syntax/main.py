@@ -1118,7 +1118,7 @@ class Syntax:
                     log_chat_id,
                     "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_started.jpg",
                     caption=(
-                        "{} <b>{} started!</b>\n\n<tg-emoji emoji-id=5231065262228250587>⚙</tg-emoji> <b>GitHub commit SHA: <a"
+                        "{} <b>{} started!</b>\n\n<tg-emoji emoji-id=5008555535042086914>⚙️</tg-emoji> <b>GitHub commit SHA: <a"
                         ' href="https://github.com/qeskabeep/syntax/commit/{}">{}</a></b>\n<tg-emoji emoji-id=5873225338984599714>🔎</tg-emoji>'
                         " <b>Update status: {}</b>\n<tg-emoji emoji-id=5870903672937911120>🕶</tg-emoji> <b>Prefix:</b> <code>{}</code>"
                     ).format(

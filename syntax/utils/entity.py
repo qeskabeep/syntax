@@ -411,7 +411,7 @@ async def asset_forum_topic(
             message=(
                 description
                 if description
-                else f"<tg-emoji emoji-id=\"5258503720928288433\">ℹ️</tg-emoji> <b>Content related to <i>'{title}'</i> will be here</b>"
+                else f"<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> <b>Content related to <i>'{title}'</i> will be here</b>"
             ),
             reply_to=result.updates[0].id,
         )

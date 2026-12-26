@@ -10,7 +10,7 @@
   </p>
 </div>
 
-> **Syntax** is a rebrand of [Heroku Userbot](https://github.com/Heroku-userbot/Heroku) by [Codrago](https://github.com/coddrago). The core and modules are the same. Branded premium emojis are replaced with the ✦ symbol, and all pictures and links point to this repository.
+> **Syntax** is a rebrand of [Heroku Userbot](https://github.com/Heroku-userbot/Heroku) by [Codrago](https://github.com/coddrago). The core and modules are the same. Branded premium emojis are replaced with the Syntax star pack, and all pictures and links point to this repository.
 
 ---
 
