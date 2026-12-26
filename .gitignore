@@ -184,3 +184,7 @@ unknown_errors.txt
 *credentials*.json
 git.zip
 .git.zip
+
+# Syntax brand images
+!assets/banner.png
+!assets/syntax.png
