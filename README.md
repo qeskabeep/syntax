@@ -1,0 +1,188 @@
+<div align="center">
+  <img src="assets/banner.png" alt="Syntax Userbot" width="100%">
+  <h1>Syntax Userbot</h1>
+  <p>Telegram userbot: a fork of Heroku Userbot by Codrago, based on Hikka</p>
+  <p>
+    <a href="https://github.com/qeskabeep/syntax/stargazers"><img src="https://img.shields.io/github/stars/qeskabeep/syntax?style=flat-square&labelColor=14110d&color=b9a687" alt="Stars"></a>
+    <a href="https://github.com/qeskabeep/syntax/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qeskabeep/syntax?style=flat-square&labelColor=14110d&color=b9a687" alt="License"></a>
+    <a href="https://github.com/qeskabeep/syntax/blob/main/README.md"><img src="https://img.shields.io/badge/lang-en-14110d?style=flat-square" alt="En"></a>
+    <a href="https://github.com/qeskabeep/syntax/blob/main/README_RU.md"><img src="https://img.shields.io/badge/lang-ru-14110d?style=flat-square" alt="Ru"></a>
+  </p>
+</div>
+
+> **Syntax** is a rebrand of [Heroku Userbot](https://github.com/Heroku-userbot/Heroku) by [Codrago](https://github.com/coddrago). The core and modules are the same. Branded premium emojis are replaced with the ✦ symbol, and all pictures and links point to this repository.
+
+---
+
+## ⚠️ Security Notice
+
+> **Important Security Advisory**  
+> While Syntax implements extended security measures, installing modules from untrusted developers may still cause damage to your server/account.
+> 
+> **Recommendations:**
+> - ✅ Download modules exclusively from official repositories or trusted developers
+> - ❌ Do NOT install modules if unsure about their safety
+> - ⚠️ Exercise caution with unknown commands (`.terminal`, `.eval`, `.ecpp`, etc.)
+
+---
+
+## 🚀 Installation
+
+### Alternative: universal installer (Linux, WSL, UserLAnd)
+Installation with a single command, the step-by-step instructions below remain the main one.
+It installs the requirements, creates a virtual environment (`.venv`) and starts Syntax. Run the same command again to start the installed Syntax.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/qeskabeep/syntax/main/install.sh | bash
+```
+
+> - Root users: add `-s -- --root` (`... | bash -s -- --root`)
+> - `SYNTAX_FORCE_INSTALL=1` forces a reinstall
+
+### VPS/VDS
+> **Note for VPS/VDS Users:**  
+> Add `--root` for root users (to avoid entering force_insecure)
+<details> <summary><b>Ubuntu / Debian</b></summary>
+
+  ```bash
+  sudo apt update && sudo apt install git python3 -y && \
+  git clone https://github.com/qeskabeep/syntax && \
+  cd syntax && \
+  python3 -m venv .venv && \
+  source .venv/bin/activate && \
+  pip install -r requirements.txt && \
+  python3 -m syntax
+  ```
+</details>
+
+<details>
+<summary><b>Fedora</b></summary>
+  
+  ```bash
+  sudo dnf update -y && sudo dnf install git python3 -y && \
+  git clone https://github.com/qeskabeep/syntax && \
+  cd syntax && \
+  python3 -m venv .venv && \
+  source .venv/bin/activate && \
+  python3 -m pip install -r requirements.txt && \
+  python3 -m syntax
+  ```
+</details>
+
+<details>
+<summary><b>Arch Linux</b></summary>
+  
+```bash
+sudo pacman -Syu --noconfirm && sudo pacman -S git python --noconfirm --needed && \
+git clone https://github.com/qeskabeep/syntax && \
+cd syntax && \
+python3 -m venv .venv && \
+source .venv/bin/activate && \
+python3 -m pip install -r requirements.txt && \
+python3 -m syntax
+```
+</details>
+
+
+
+### Other
+<details>
+  <summary><b>WSL(Windows)</b></summary>
+
+  > **⚠️ WARNING: Can be unstable!**
+
+  1. **Download WSL.** For this open window PowerShell with admin rights and write in console 
+  ```powershell
+  wsl --install -d Ubuntu-22.04
+  ```
+  
+  > *⚠️For install beed Windows 10 build 2004 or Windows 11 of any version and PC with virtualization support.*
+  > *For installation on earlier OS, please refer to this [page](https://learn.microsoft.com/ru-ru/windows/wsl/install-manual).*
+  
+  2. **Restart PC and start programm Ubuntu 22.04.x**
+  3. **Enter this command(RMB):** 
+  ```bash
+  curl -Ss https://bootstrap.pypa.io/get-pip.py | python3
+  ```
+  > *⚠️ If yellow warnings appear, enter export PATH="/home/username/.local/bin:$PATH" replacing /home/username/.local/bin with the path mentioned in the message*
+  
+  4. **Enter this command(RMB):**
+  ```bash
+  clear && git clone https://github.com/qeskabeep/syntax && cd syntax && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && python3 -m syntax
+  ```
+  > **🔗How to get API_ID and API_HASH?:** [Video](https://youtu.be/DcqDA249Lhg?t=24)
+  
+</details>
+
+<details>
+  <summary><b>Phone(Userland)</b></summary>
+  
+  1. <b>Install UserLAnd from</b> <a href="https://play.google.com/store/apps/details?id=tech.ula">the link</a>
+  2. <b>Open it, choose Ubuntu —&gt; Minimal —&gt; Terminal</b>
+  3. <b>Wait for the distribution to install, you can pour some tea</b> 
+  4. <b>After successful installation, a terminal will open in front of you, write there:</b>
+    
+  ```bash
+  sudo apt update ; sudo apt upgrade -y ; sudo apt install -y python3 python3-venv git ; git clone https://github.com/qeskabeep/syntax ; cd syntax ; python3 -m venv venv ; source venv/bin/activate ; python3 -m syntax
+  ```
+
+5. <b>At the end of the installation, a link will appear, follow it and enter your account details to log in.</b>
+> **Voila! You have installed Syntax on UserLAnd.**
+</details>
+
+### Official hostings
+<details>
+<summary><b>🌘 HikkaHost</b></summary>
+  
+  1. Go to [@hikkahost_bot](https://t.me/hikkahost_bot)
+  2. Press "Install"
+  3. Choose "✦ Syntax"
+  And continue installation.
+  > **After that, you will receive a link, open it and login in your account.**
+
+</details>
+
+
+
+## Additional Features
+
+<details>
+  <summary><b>🔒 Automatic Database Backuper</b></summary>
+  <img src="https://user-images.githubusercontent.com/36935426/202905566-964d2904-f3ce-4a14-8f05-0e7840e1b306.png" width="400">
+</details>
+
+<details>
+  <summary><b>👋 Welcome Installation Screens</b></summary>
+  <img src="https://user-images.githubusercontent.com/36935426/202905720-6319993b-697c-4b09-a194-209c110c79fd.png" width="300">
+  <img src="https://user-images.githubusercontent.com/36935426/202905746-2a511129-0208-4581-bb27-7539bd7b53c9.png" width="300">
+</details>
+
+---
+
+## ✨ Key Features & Improvements
+
+| Feature | Description |
+|---------|-------------|
+| 🆕 **Latest Telegram Layer** | Support for forums and newest Telegram features |
+| 🔒 **Enhanced Security** | Native entity caching and targeted security rules |
+| 🎨 **UI/UX Improvements** | Modern interface and user experience |
+| 📦 **Core Modules** | Improved and new core functionality |
+| ⏱ **Rapid Bug Fixes** | Faster resolution than FTG/GeekTG |
+| 🔄 **Backward Compatibility** | Works with FTG, GeekTG and Hikka modules |
+| ▶️ **Inline Elements** | Forms, galleries and lists support |
+
+---
+
+## 📋 Requirements
+
+- **Python 3.10+**
+- **API Credentials** from [Telegram Apps](https://my.telegram.org/apps)
+
+---
+
+## 📚 Documentation
+
+| Section | Link |
+|------|------|
+| Repository and questions | [github.com/qeskabeep/syntax](https://github.com/qeskabeep/syntax) |
+| Bugs and ideas | [Issues](https://github.com/qeskabeep/syntax/issues) |
