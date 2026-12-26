@@ -108,12 +108,71 @@ def get_named_platform_emoji() -> str:
             return "💎 "
 
 
+# Custom Telegram Premium emoji of the Syntax pack (qeskabeep/syntax, assets/emoji)
+# name -> (fallback emoji, emoji-id or None)
+BRAND_EMOJI = {
+    "star": ("✨", "5008179613734537681"),
+    "planet": ("🪐", "5008392699946993812"),
+    "s": ("⚾", "5008174425414043601"),
+    "y": ("🫵", "5008316124975073555"),
+    "n": ("⛔", "5008214634897869369"),
+    "t": ("🥀", "5008387640475519267"),
+    "a": ("🅰️", "5008548993806895407"),
+    "x": ("✖️", "5008047075338750224"),
+    "terminal": ("🏧", "5008299851343988944"),
+    "code": ("📟", "5008251292443740242"),
+    "bolt": ("⚡", "5008444282504219068"),
+    "gear": ("⚙️", "5008555535042086914"),
+    "shield": ("🛡", None),
+    "moon": ("🌖", "5005959691168122757"),
+    "crown": ("👑", "5006194698893658483"),
+}
+
+TOPIC_EMOJI = {
+    "trash": ("🗑️", "5005927289934842065"),
+    "offtopic": ("✉️", "5006244219866581120"),
+    "support": ("🛟", "5008088929795049337"),
+    "bugs": ("🪲", "5005906691271691078"),
+    "ideas": ("💡", "5006173846827437045"),
+    "commit": ("📍", "5006093887421286926"),
+    "info": ("❔", "5008285016526949037"),
+    "faq": ("❓", "5008371255175284825"),
+}
+
+
+def _custom_emoji(fallback: str, emoji_id: str | None) -> str:
+    if not emoji_id:
+        return fallback
+
+    return f'<tg-emoji emoji-id="{emoji_id}">{fallback}</tg-emoji>'
+
+
+def get_brand_emoji(name: str) -> str:
+    """
+    Returns HTML of a Syntax brand custom emoji
+    :param name: Key of BRAND_EMOJI
+    :return: HTML string
+    """
+    fallback, emoji_id = BRAND_EMOJI.get(name, ("✦", None))
+    return _custom_emoji(fallback, emoji_id)
+
+
+def get_topic_emoji(name: str) -> str:
+    """
+    Returns HTML of a Syntax topic custom emoji
+    :param name: Key of TOPIC_EMOJI
+    :return: HTML string
+    """
+    fallback, emoji_id = TOPIC_EMOJI.get(name, ("💬", None))
+    return _custom_emoji(fallback, emoji_id)
+
+
 def get_platform_emoji() -> str:
     """
     Returns the Syntax brand emoji
     :return: Emoji string
     """
-    return "✦ "
+    return get_brand_emoji("star") + " "
 
 
 def uptime() -> int:
