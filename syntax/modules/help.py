@@ -85,7 +85,7 @@ class Help(loader.Module):
             ),
             loader.ConfigValue(
                 "rich_mode",
-                False,
+                True,
                 lambda: self.strings["_cfg_rich_mode"],
                 validator=loader.validators.Boolean(),
             ),
@@ -307,18 +307,21 @@ class Help(loader.Module):
                 pass
 
         if self.config["rich_mode"]:
+            def _rich_list(items: list[str]) -> str:
+                rendered = [
+                    "<li>{}</li>".format(
+                        item.strip().replace("\r\n", "<br>").replace("\n", "<br>")
+                    )
+                    for item in items
+                    if item.strip()
+                ]
+                return "<ul>" + "".join(rendered) + "</ul>" if rendered else ""
+
             rich_reply = reply.replace("\r\n", "<br>").replace("\n", "<br>")
-            rich_commands = "".join(
-                "<p>{}</p>".format(
-                    line.strip().replace("\r\n", "<br>").replace("\n", "<br>")
-                )
-                for line in lines
-            )
+            rich_commands = _rich_list(lines)
             if legend:
                 rich_commands += f"<p>{self.strings['legend']}</p>"
-            rich_inline_commands = inline_cmd.replace("\r\n", "<br>").replace(
-                "\n", "<br>"
-            )
+            rich_inline_commands = _rich_list(inline_cmd.splitlines())
             rich_message = (
                 f"{rich_reply}<details><summary>{self.strings['rich_commands']}</summary>"
                 f"{rich_commands}{rich_inline_commands}</details>"
@@ -506,13 +509,18 @@ class Help(loader.Module):
                 )
                 + f"{self.config['desc_icon']} {reply}" 
             )
-            rich_core = "".join(
-                "<p>{}</p>".format(item.strip().replace("\n", "<br>"))
-                for item in core_
-            )
-            rich_modules = "".join(
-                "<p>{}</p>".format(item.strip().replace("\n", "<br>"))
-                for item in plain_ + (no_commands_ if force else [])
+            def _rich_modules(items: list[str]) -> str:
+                rendered = [
+                    "<li>{}</li>".format(
+                        item.strip().replace("\n    ", "<br>").replace("\n", "<br>")
+                    )
+                    for item in items
+                ]
+                return "<ul>" + "".join(rendered) + "</ul>" if rendered else ""
+
+            rich_core = _rich_modules(core_)
+            rich_modules = _rich_modules(
+                plain_ + (no_commands_ if force else [])
             )
             if only_core:
                 sections = [(self.strings["rich_core"], rich_core)]
