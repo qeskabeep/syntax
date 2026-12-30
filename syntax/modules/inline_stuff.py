@@ -151,7 +151,7 @@ class InlineStuff(loader.Module):
                             [
                                 {
                                     "text": self.strings["support_chat_caption"],
-                                    "url": "https://github.com/qeskabeep/syntax",
+                                    "url": "https://t.me/syntaxub",
                                     "emoji_id": "5363805650327450240",
                                 }
                             ],
@@ -197,7 +197,10 @@ class InlineStuff(loader.Module):
                 return
 
     async def restart(self, call: InlineCall, message):
-        await call.edit(self.strings["restart"])
+        await call.edit(
+            self.strings["restart"],
+            photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_restart.jpg",
+        )
         await self.invoke("restart", "-f", message=message, peer=self.inline.bot_id)
 
     async def reset_prefix(self, call: InlineCall, message):

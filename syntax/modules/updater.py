@@ -689,7 +689,7 @@ class UpdaterMod(loader.Module):
         if not self.config["autoupdate"] and not self.get("autoupdate_answered", False):
             await self.inline.bot.send_photo(
                 self.tg_id,
-                photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_backup.jpg",
+                photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_autoupdate.jpg",
                 caption=self.strings["autoupdate"],
                 reply_markup=self.inline.generate_markup(
                     [

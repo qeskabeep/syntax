@@ -331,8 +331,8 @@ settings:
   aliases_cleared: "<tg-emoji emoji-id=5197474765387864959>👍</tg-emoji> <b>すべてのエイリアスを削除しました</b>"
   no_alias: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>エイリアス</b> <code>{}</code> <b>は存在しません</b>"
   db_cleared: "<tg-emoji emoji-id=5197474765387864959>👍</tg-emoji> <b>データベースをクリアしました</b>"
-  syntax: "{} <b>{}.{}.{}</b> <i>{}</i>\n\n<tg-emoji emoji-id=5289608677244811430>📁</tg-emoji> <b>syntax-tl:</b> <i>{}</i>\n\n<tg-emoji emoji-id=5228879218363872764>⌨</tg-emoji> <b>開発者: <a href=\"https://t.me/zetgo\">@zetgo</a></b>"
-  rich_syntax_message: '<figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table bordered><tr><th>コンポーネント</th><th>現在のリリース</th></tr><tr><td><b>バージョン</b></td><td><code>{version}</code></td></tr><tr><td><b>ビルド</b></td><td>{build}</td></tr><tr><td><b>Syntax TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>APIレイヤー</b></td><td><code>{layer}</code></td></tr><tr><td><b>現在のユーザー</b></td><td><code>{current_user}</code></td></tr><tr><td><b>開発者</b></td><td><a href="https://t.me/zetgo">@zetgo</a></td></tr></table>'
+  syntax: "{} <b>{}.{}.{}</b> <i>{}</i>\n\n<tg-emoji emoji-id=5289608677244811430>📁</tg-emoji> <b>syntax-tl:</b> <i>{}</i>\n\n<tg-emoji emoji-id=5228879218363872764>⌨</tg-emoji> <b>開発者: <a href=\"https://github.com/qeskabeep\">qeskabeep</a></b>"
+  rich_syntax_message: '<figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table bordered><tr><th>コンポーネント</th><th>現在のリリース</th></tr><tr><td><b>バージョン</b></td><td><code>{version}</code></td></tr><tr><td><b>ビルド</b></td><td>{build}</td></tr><tr><td><b>Syntax TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>APIレイヤー</b></td><td><code>{layer}</code></td></tr><tr><td><b>現在のユーザー</b></td><td><code>{current_user}</code></td></tr><tr><td><b>開発者</b></td><td><a href="https://github.com/qeskabeep">qeskabeep</a></td></tr></table>'
   confirm_cleardb: "⚠️ <b>すべての設定 (プレフィックス、エイリアス、設定値、モジュールのデータ) が削除されます。続行しますか？</b>"
   cleardb_confirm: "🗑 データベースをクリア"
   cancel: "🚫 キャンセル"
@@ -507,7 +507,7 @@ updater:
   rollback_confirm: "<tg-emoji emoji-id=5008371255175284825>❓</tg-emoji> <b>{num} コミット分ロールバックしますか？</b>\n<i>ユーザーボットのファイルに対するローカルの変更は失われます。自動アップデートが有効な場合は無効にしてください。そうしないと、ボットが再びアップデートされます。</i>"
   rollback_process: "<tg-emoji emoji-id=5873204392429096339>🕗</tg-emoji> <b>{num} コミット分ロールバックしています...</b>"
   autoupdate_notifier: "<tg-emoji emoji-id=5361979468887893611>🆕</tg-emoji> 新しい Syntax アップデート！\n\n🔮 新しい Syntax バージョン #{} が利用可能です\n\n<i>アップデート変更履歴</i>:\n<blockquote expandable>{}</blockquote>\n{}\n\n<b>アップデート中...</b>"
-  autoupdate: "🛡 Unit Alpha では、<b>アップデートを自動的にインストールする</b>こともできます！\n\n💫 メジャーアップデート（メジャーバージョンの変更、例：1.x.x → 2.x.x）は自動ではインストールされないため、update コマンドで手動でインストールする必要があります。このモードは後から autoupdate コマンドでオン/オフを切り替えられます。"
+  autoupdate: "🛡 Syntax では、<b>アップデートを自動的にインストールする</b>こともできます！\n\n💫 メジャーアップデート（メジャーバージョンの変更、例：1.x.x → 2.x.x）は自動ではインストールされないため、update コマンドで手動でインストールする必要があります。このモードは後から autoupdate コマンドでオン/オフを切り替えられます。"
   autoupdate_on: "🎆 自動アップデートが<b>有効になりました！</b>"
   autoupdate_off: "❌ 自動アップデートが<b>無効になりました。</b>\n有効にするには、コマンド <code>{prefix}autoupdate</code> を使用してください"
   announcement: "<b>📢 アナウンス:</b>\n\n<blockquote>{}</blockquote>"
@@ -565,7 +565,7 @@ help:
   help_lib: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>パッケージ</b> <code>{}</code> <b>はライブラリです。</b>\n<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>ライブラリには説明がありません...</b>"
   developer: "<tg-emoji emoji-id=5287454910059654880>🫶</tg-emoji> 開発者: {}"
   hidden_shown: "<b>非表示: {}、再表示: {}</b>\n{}\n{}"
-  offchats: "<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>サポートチャット</b></a>\n\n<tg-emoji emoji-id=6019151079114021083>💬</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>オフトピックチャット</b></a>\n\n<tg-emoji emoji-id=6019094432790354513>📢</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>公式チャンネル</b></a>"
+  offchats: "<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>サポートチャット</b></a>\n\n<tg-emoji emoji-id=6019151079114021083>💬</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>オフトピックチャット</b></a>\n\n<tg-emoji emoji-id=6019094432790354513>📢</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>公式チャンネル</b></a>"
   partial_load: "<tg-emoji emoji-id=5355133243773435190>☝️</tg-emoji> <b>ユーザーボットが完全に読み込まれていないため、一部のモジュールは表示されません</b>"
   not_exact: "<tg-emoji emoji-id=5355133243773435190>☝️</tg-emoji> <b>完全一致が見つからなかったため、最も近いモジュールを表示しています。名前を確認してください。すべてのモジュールの一覧は、引数なしの help で表示できます</b>"
   core_notice: "<tg-emoji emoji-id=5355133243773435190>☝️</tg-emoji> <b>これはコアモジュールです。アンロードや置換はできません</b>"
@@ -787,7 +787,7 @@ translate:
 
 quickstart:
   name: "Quickstart"
-  base: "✦ <b>こんにちは。</b> あなたの <b>{}</b> ユーザーボットがインストールされました。\n\n<tg-emoji emoji-id=5008179613734537681>✨</tg-emoji> <b>お困りですか？</b> <a href=\"https://github.com/qeskabeep/syntax\">サポートチャット</a>にご参加ください。私たちは<b>誰でも</b>サポートします。\n\n<tg-emoji emoji-id=4940480187436369099>💁‍♀️</tg-emoji> <b>クイックガイド:</b>\n\n<tg-emoji emoji-id=5456197350416486261>1️⃣</tg-emoji> モジュールのリストを見るには <code>.help</code> と<b>書いてください</b>\n<tg-emoji emoji-id=5456261689026581678>2️⃣</tg-emoji> モジュールの説明を見るには <code>.help &lt;モジュール名/コマンド&gt;</code> と<b>書いてください</b>\n<tg-emoji emoji-id=5458366235886522404>3️⃣</tg-emoji> リンクからモジュールを読み込むには <code>.dlmod &lt;リンク&gt;</code> と<b>書いてください</b>\n<tg-emoji emoji-id=5456207331920483861>4️⃣</tg-emoji> ファイルからモジュールを読み込むには、そのファイルに返信して <code>.loadmod</code> と<b>書いてください</b>\n<tg-emoji emoji-id=5456185418997340146>5️⃣</tg-emoji> モジュールをアンロードするには <code>.unloadmod &lt;モジュール名&gt;</code> と<b>書いてください</b>\n\n<tg-emoji emoji-id=5006173846827437045>💡</tg-emoji> <b>Syntaxは、独自のモジュールに加えて、Hikka、Friendly-Telegram、GeekTGのモジュールをサポートしています。</b>\n"
+  base: "✦ <b>こんにちは。</b> あなたの <b>{}</b> ユーザーボットがインストールされました。\n\n<tg-emoji emoji-id=5008179613734537681>✨</tg-emoji> <b>お困りですか？</b> <a href=\"https://t.me/syntaxub\">サポートチャット</a>にご参加ください。私たちは<b>誰でも</b>サポートします。\n\n<tg-emoji emoji-id=4940480187436369099>💁‍♀️</tg-emoji> <b>クイックガイド:</b>\n\n<tg-emoji emoji-id=5456197350416486261>1️⃣</tg-emoji> モジュールのリストを見るには <code>.help</code> と<b>書いてください</b>\n<tg-emoji emoji-id=5456261689026581678>2️⃣</tg-emoji> モジュールの説明を見るには <code>.help &lt;モジュール名/コマンド&gt;</code> と<b>書いてください</b>\n<tg-emoji emoji-id=5458366235886522404>3️⃣</tg-emoji> リンクからモジュールを読み込むには <code>.dlmod &lt;リンク&gt;</code> と<b>書いてください</b>\n<tg-emoji emoji-id=5456207331920483861>4️⃣</tg-emoji> ファイルからモジュールを読み込むには、そのファイルに返信して <code>.loadmod</code> と<b>書いてください</b>\n<tg-emoji emoji-id=5456185418997340146>5️⃣</tg-emoji> モジュールをアンロードするには <code>.unloadmod &lt;モジュール名&gt;</code> と<b>書いてください</b>\n\n<tg-emoji emoji-id=5006173846827437045>💡</tg-emoji> <b>Syntaxは、独自のモジュールに加えて、Hikka、Friendly-Telegram、GeekTGのモジュールをサポートしています。</b>\n"
   language_saved: "🇯🇵 言語が保存されました！"
   language: "🇯🇵 日本語"
   btn_support: "🥷 サポートチャット"
@@ -885,7 +885,7 @@ loader_restrictor:
   q2_ans2: "コードを確認するか、サポートチャットに #check_scam 付きで見せる"
   q2_ans3: "安全かどうか作者に尋ね、その言葉を信じる"
   q2_ans4: "同じユーザーボット内の別アカウントにインストールする、その方が安全だから"
-  q2_hint: "個人チャットで「テスト用」に送られてくるモジュールは、アカウント乗っ取りのよくある手口です。同じユーザーボット内の別アカウントでは防げません: モジュールはすべてにアクセスできます。不安なら <a href=\"https://github.com/qeskabeep/syntax\">@syntax_talks</a> で #check_scam を付けて見せてください。"
+  q2_hint: "個人チャットで「テスト用」に送られてくるモジュールは、アカウント乗っ取りのよくある手口です。同じユーザーボット内の別アカウントでは防げません: モジュールはすべてにアクセスできます。不安なら <a href=\"https://t.me/syntaxub\">@syntaxub</a> で #check_scam を付けて見せてください。"
   q3: "モジュールは、ユーザーボットが動作しているサーバーやデバイス上のファイルを操作できますか？"
   q3_ans1: "いいえ、モジュールには Telegram しか見えず、デバイス上のファイルには触れられない"
   q3_ans2: "Telegram が別途権限を与えた場合のみ"

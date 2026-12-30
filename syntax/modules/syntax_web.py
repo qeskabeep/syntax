@@ -121,16 +121,16 @@ class SyntaxWebMod(loader.Module):
             self.strings["donate"],
             reply_markup=[
                 [
-                    {"text": "CryptoBot", "url": "http://t.me/send?start=IVJdKAOn8ihG"}
+                    {
+                        "text": self.strings["feedback_me"],
+                        "url": "https://t.me/syntaxub",
+                    }
                 ],
                 [
-                    {"text": "TON", "url": "ton://transfer/UQD_vekSRxbCmgBnYLhPFaeN5ilviOh8onpOXa8VDFmhZBLO?text=%D0%9C%D1%8F%D0%B2"}
-                ],
-                [
-                    {"text": "DALink", "url": "https://dalink.to/zetgo"}
-                ],
-                [
-                    {"text": self.strings["feedback_me"], "url": "https://t.me/ZetGo"}
+                    {
+                        "text": "GitHub",
+                        "url": "https://github.com/qeskabeep/syntax",
+                    }
                 ],
             ],
         )

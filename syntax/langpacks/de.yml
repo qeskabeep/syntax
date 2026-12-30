@@ -328,8 +328,8 @@ settings:
   aliases_cleared: "<tg-emoji emoji-id=5197474765387864959>👍</tg-emoji> <b>Alle Aliase wurden entfernt</b>."
   no_alias: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>Alias</b> <code>{}</code> <b>existiert nicht</b>"
   db_cleared: "<tg-emoji emoji-id=5197474765387864959>👍</tg-emoji> <b>Datenbank wurde gelöscht</b>"
-  syntax: "{} <b>{}.{}.{}</b> <i>{}</i>\n\n<tg-emoji emoji-id=5289608677244811430>📁</tg-emoji> <b>syntax-tl:</b> <i>{}</i>\n\n<tg-emoji emoji-id=5228879218363872764>⌨</tg-emoji> <b>Entwickler: <a href=\"https://t.me/zetgo\">@zetgo</a></b>"
-  rich_syntax_message: '<figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table bordered><tr><th>Komponente</th><th>Aktuelles Release</th></tr><tr><td><b>Version</b></td><td><code>{version}</code></td></tr><tr><td><b>Build</b></td><td>{build}</td></tr><tr><td><b>Syntax TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>API-Layer</b></td><td><code>{layer}</code></td></tr><tr><td><b>Aktueller Benutzer</b></td><td><code>{current_user}</code></td></tr><tr><td><b>Entwickler</b></td><td><a href="https://t.me/zetgo">@zetgo</a></td></tr></table>'
+  syntax: "{} <b>{}.{}.{}</b> <i>{}</i>\n\n<tg-emoji emoji-id=5289608677244811430>📁</tg-emoji> <b>syntax-tl:</b> <i>{}</i>\n\n<tg-emoji emoji-id=5228879218363872764>⌨</tg-emoji> <b>Entwickler: <a href=\"https://github.com/qeskabeep\">qeskabeep</a></b>"
+  rich_syntax_message: '<figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table bordered><tr><th>Komponente</th><th>Aktuelles Release</th></tr><tr><td><b>Version</b></td><td><code>{version}</code></td></tr><tr><td><b>Build</b></td><td>{build}</td></tr><tr><td><b>Syntax TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>API-Layer</b></td><td><code>{layer}</code></td></tr><tr><td><b>Aktueller Benutzer</b></td><td><code>{current_user}</code></td></tr><tr><td><b>Entwickler</b></td><td><a href="https://github.com/qeskabeep">qeskabeep</a></td></tr></table>'
   _cfg_rich_mode: "Syntax als Rich-Nachricht anzeigen."
   _cls_doc: "Verwaltung der grundlegenden Einstellungen des Userbots"
   confirm_cleardb: "⚠️ <b>ALLE Einstellungen werden gelöscht: Präfixe, Aliase, Konfigurationen und Moduldaten. Fortfahren?</b>"
@@ -510,7 +510,7 @@ updater:
   rollback_confirm: "<tg-emoji emoji-id=5008371255175284825>❓</tg-emoji> <b>{num} Commit(s) zurücksetzen?</b>\n<i>Lokale Änderungen an Userbot-Dateien gehen verloren. Wenn automatische Updates aktiviert sind, deaktivieren Sie diese, sonst aktualisiert sich der Bot erneut.</i>"
   rollback_process: "<tg-emoji emoji-id=5873204392429096339>🕗</tg-emoji> <b>{num} Commit(s) werden zurückgesetzt...</b>"
   autoupdate_notifier: "<tg-emoji emoji-id=5361979468887893611>🆕</tg-emoji> Neues Syntax-Update!\n\n🔮 Neue Syntax-Version #{} verfügbar\n\n<i>Update-Änderungsliste</i>:\n<blockquote expandable>{}</blockquote>\n{}\n\n<b>Wird aktualisiert...</b>"
-  autoupdate: "🛡 Unit Alpha kann Updates auch <b>automatisch installieren</b>!\n\n💫 Große Updates (Wechsel der Hauptversion, z. B. 1.x.x → 2.x.x) werden nicht automatisch installiert, sondern müssen manuell mit dem Befehl update installiert werden. Sie können diesen Modus später mit dem Befehl autoupdate ein- oder ausschalten."
+  autoupdate: "🛡 Syntax kann Updates auch <b>automatisch installieren</b>!\n\n💫 Große Updates (Wechsel der Hauptversion, z. B. 1.x.x → 2.x.x) werden nicht automatisch installiert, sondern müssen manuell mit dem Befehl update installiert werden. Sie können diesen Modus später mit dem Befehl autoupdate ein- oder ausschalten."
   autoupdate_on: "🎆 Automatische Updates <b>aktiviert!</b>"
   autoupdate_off: "❌ Automatische Updates <b>deaktiviert.</b>\nUm sie zu aktivieren, verwenden Sie den Befehl <code>{prefix}autoupdate</code>"
   announcement: "<b>📢 Ankündigung:</b>\n\n<blockquote>{}</blockquote>"
@@ -568,7 +568,7 @@ help:
   help_lib: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>Das Paket</b> <code>{}</code> <b>ist eine Bibliothek.</b>\n<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>Bibliotheken haben keine Beschreibung...</b>"
   developer: "<tg-emoji emoji-id=5287454910059654880>🫶</tg-emoji> Entwickler: {}"
   hidden_shown: "<b>Ausgeblendet: {}, wieder angezeigt: {}</b>\n{}\n{}"
-  offchats: "<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>Support-Chat</b></a>\n\n<tg-emoji emoji-id=6019151079114021083>💬</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>Offtopic-Chat</b></a>\n\n<tg-emoji emoji-id=6019094432790354513>📢</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>Offizieller Kanal</b></a>"
+  offchats: "<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>Support-Chat</b></a>\n\n<tg-emoji emoji-id=6019151079114021083>💬</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>Offtopic-Chat</b></a>\n\n<tg-emoji emoji-id=6019094432790354513>📢</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>Offizieller Kanal</b></a>"
   _cls_doc: "Zeigt Hilfe zu Modulen an"
   partial_load: "<tg-emoji emoji-id=5355133243773435190>☝️</tg-emoji> <b>Der Userbot ist noch nicht vollständig geladen, daher werden nicht alle Module angezeigt</b>"
   not_exact: "<tg-emoji emoji-id=5355133243773435190>☝️</tg-emoji> <b>Keine exakte Übereinstimmung gefunden, daher wird das ähnlichste Modul angezeigt. Prüfen Sie den Namen; help ohne Argumente listet alle Module auf</b>"
@@ -790,7 +790,7 @@ translate:
   _cfg_provider: "Übersetzungsdienst: telegram (behält die Formatierung bei) oder google"
 
 quickstart:
-  base: "✦ <b>Hallo.</b> Ihr Userbot <b>{}</b> ist jetzt installiert.\n\n<tg-emoji emoji-id=5008179613734537681>✨</tg-emoji> <b>Brauchen Sie Hilfe?</b> Treten Sie <a href=\"https://github.com/qeskabeep/syntax\">unserem Support-Chat</a> bei. Wir helfen <b>allen</b>.\n\n<tg-emoji emoji-id=4940480187436369099>💁‍♀️</tg-emoji> <b>Kurzanleitung:</b>\n\n<tg-emoji emoji-id=5456197350416486261>1️⃣</tg-emoji> <b>Schreiben Sie</b> <code>.help</code><b>, um die Liste der Module anzuzeigen</b>\n<tg-emoji emoji-id=5456261689026581678>2️⃣</tg-emoji> <b>Schreiben Sie</b> <code>.help &lt;Modulname/Befehl&gt;</code><b>, um die Beschreibung des Moduls anzuzeigen</b>\n<tg-emoji emoji-id=5458366235886522404>3️⃣</tg-emoji> <b>Schreiben Sie</b> <code>.dlmod &lt;Link&gt;</code><b>, um ein Modul über einen Link zu laden</b>\n<tg-emoji emoji-id=5456207331920483861>4️⃣</tg-emoji> <b>Schreiben Sie</b> <code>.loadmod</code> <b>als Antwort auf eine Datei, um ein Modul daraus zu laden</b>\n<tg-emoji emoji-id=5456185418997340146>5️⃣</tg-emoji> <b>Schreiben Sie</b> <code>.unloadmod &lt;Modulname&gt;</code><b>, um ein Modul zu entladen</b>\n\n<tg-emoji emoji-id=5006173846827437045>💡</tg-emoji> <b>Syntax unterstützt Module von Hikka, Friendly-Telegram und GeekTG sowie eigene Module.</b>\n"
+  base: "✦ <b>Hallo.</b> Ihr Userbot <b>{}</b> ist jetzt installiert.\n\n<tg-emoji emoji-id=5008179613734537681>✨</tg-emoji> <b>Brauchen Sie Hilfe?</b> Treten Sie <a href=\"https://t.me/syntaxub\">unserem Support-Chat</a> bei. Wir helfen <b>allen</b>.\n\n<tg-emoji emoji-id=4940480187436369099>💁‍♀️</tg-emoji> <b>Kurzanleitung:</b>\n\n<tg-emoji emoji-id=5456197350416486261>1️⃣</tg-emoji> <b>Schreiben Sie</b> <code>.help</code><b>, um die Liste der Module anzuzeigen</b>\n<tg-emoji emoji-id=5456261689026581678>2️⃣</tg-emoji> <b>Schreiben Sie</b> <code>.help &lt;Modulname/Befehl&gt;</code><b>, um die Beschreibung des Moduls anzuzeigen</b>\n<tg-emoji emoji-id=5458366235886522404>3️⃣</tg-emoji> <b>Schreiben Sie</b> <code>.dlmod &lt;Link&gt;</code><b>, um ein Modul über einen Link zu laden</b>\n<tg-emoji emoji-id=5456207331920483861>4️⃣</tg-emoji> <b>Schreiben Sie</b> <code>.loadmod</code> <b>als Antwort auf eine Datei, um ein Modul daraus zu laden</b>\n<tg-emoji emoji-id=5456185418997340146>5️⃣</tg-emoji> <b>Schreiben Sie</b> <code>.unloadmod &lt;Modulname&gt;</code><b>, um ein Modul zu entladen</b>\n\n<tg-emoji emoji-id=5006173846827437045>💡</tg-emoji> <b>Syntax unterstützt Module von Hikka, Friendly-Telegram und GeekTG sowie eigene Module.</b>\n"
   language_saved: "🇩🇪 Sprache gespeichert!"
   language: "🇩🇪 Deutsch"
   btn_support: "🥷 Support-Chat"
@@ -889,7 +889,7 @@ loader_restrictor:
   q2_ans2: "Code prüfen oder im Support-Chat mit #check_scam zeigen"
   q2_ans3: "Den Autor fragen, ob es sicher ist, und ihm aufs Wort glauben"
   q2_ans4: "Auf einem zweiten Konto im selben Userbot installieren, das ist sicherer"
-  q2_hint: "Ein „Testmodul“ im Privatchat ist ein gängiger Trick zum Kontodiebstahl. Ein Zweitkonto im selben Userbot hilft nicht: Das Modul sieht alles. Unsicher? Zeigen Sie es in <a href=\"https://github.com/qeskabeep/syntax\">@syntax_talks</a> mit #check_scam."
+  q2_hint: "Ein „Testmodul“ im Privatchat ist ein gängiger Trick zum Kontodiebstahl. Ein Zweitkonto im selben Userbot hilft nicht: Das Modul sieht alles. Unsicher? Zeigen Sie es in <a href=\"https://t.me/syntaxub\">@syntaxub</a> mit #check_scam."
   q3: "Kann ein Modul mit Dateien auf dem Server oder Gerät arbeiten, auf dem der Userbot läuft?"
   q3_ans1: "Nein, ein Modul sieht nur Telegram und kann keine Dateien auf dem Gerät anfassen"
   q3_ans2: "Nur wenn Telegram ihm eine gesonderte Berechtigung erteilt"

@@ -328,8 +328,8 @@ settings:
   aliases_cleared: "<tg-emoji emoji-id=5197474765387864959>👍</tg-emoji> <b>Все алиасы минус</b>."
   no_alias: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>Нет такого алиаса</b> <code>{}</code>"
   db_cleared: "<tg-emoji emoji-id=5197474765387864959>👍</tg-emoji> <b>Базу вайпнул (очистил)</b>"
-  syntax: "{} <b>{}.{}.{}</b> <i>{}</i>\n\n<tg-emoji emoji-id=5289608677244811430>📁</tg-emoji> <b>syntax-tl:</b> <i>{}</i>\n\n<tg-emoji emoji-id=5228879218363872764>⌨</tg-emoji> <b>Кодер: <a href=\"https://t.me/zetgo\">@zetgo</a></b>"
-  rich_syntax_message: '<figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table bordered><tr><th>Компонент</th><th>Текущий релиз</th></tr><tr><td><b>Версия</b></td><td><code>{version}</code></td></tr><tr><td><b>Сборка</b></td><td>{build}</td></tr><tr><td><b>Syntax TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>Слой API</b></td><td><code>{layer}</code></td></tr><tr><td><b>Текущий юзер</b></td><td><code>{current_user}</code></td></tr><tr><td><b>Разработчик</b></td><td><a href="https://t.me/zetgo">@zetgo</a></td></tr></table>'
+  syntax: "{} <b>{}.{}.{}</b> <i>{}</i>\n\n<tg-emoji emoji-id=5289608677244811430>📁</tg-emoji> <b>syntax-tl:</b> <i>{}</i>\n\n<tg-emoji emoji-id=5228879218363872764>⌨</tg-emoji> <b>Кодер: <a href=\"https://github.com/qeskabeep\">qeskabeep</a></b>"
+  rich_syntax_message: '<figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table bordered><tr><th>Компонент</th><th>Текущий релиз</th></tr><tr><td><b>Версия</b></td><td><code>{version}</code></td></tr><tr><td><b>Сборка</b></td><td>{build}</td></tr><tr><td><b>Syntax TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>Слой API</b></td><td><code>{layer}</code></td></tr><tr><td><b>Текущий юзер</b></td><td><code>{current_user}</code></td></tr><tr><td><b>Разработчик</b></td><td><a href="https://github.com/qeskabeep">qeskabeep</a></td></tr></table>'
   _cfg_rich_mode: "Показывать syntax как Rich-сообщение."
   _cls_doc: "Базовые настройки"
   confirm_cleardb: "⚠️ <b>Ты реально хочешь вайпнуть базу данных? Все слетит!</b>"
@@ -510,7 +510,7 @@ updater:
   rollback_confirm: "<tg-emoji emoji-id=5008371255175284825>❓</tg-emoji> <b>Точно откатываем {num} коммит(-а,-ов)?</b>"
   rollback_process: "<tg-emoji emoji-id=5873204392429096339>🕗</tg-emoji> <b>Откатываю {num} коммитов...</b>"
   autoupdate_notifier: "<tg-emoji emoji-id=5361979468887893611>🆕</tg-emoji> Обнова Syntax!\n\n🔮 Версия #{} подлетела\n\n<i>Че нового</i>:\n<blockquote expandable>{}</blockquote>\n{}\n\n<b>Обновляю...</b>"
-  autoupdate: "🛡 Unit Alpha умеет сам обновляться!\n\n💫 Но жирные обновы (1.х.х -> 2.х.х) скипаются, сам ручками делай"
+  autoupdate: "🛡 Syntax умеет сам обновляться!\n\n💫 Но жирные обновы (1.х.х -> 2.х.х) скипаются, сам ручками делай"
   autoupdate_on: "🎆 Авто-апдейт <b>ВКЛЮЧЕН!\nКайфуй!</b>"
   autoupdate_off: "❌ Авто-апдейт <b>ВЫКЛЮЧЕН!</b>\nЮзай <code>{prefix}autoupdate</code> чтоб врубить"
   announcement: "<b>📢 Анонс:</b>\n\n<blockquote>{}</blockquote>"
@@ -567,7 +567,7 @@ help:
   help_lib: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>Пакет</b> <code>{}</code> <b>это либа.</b>\n<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>У либ нет описания, лол...</b>"
   developer: "<tg-emoji emoji-id=5287454910059654880>🫶</tg-emoji> Разработчик: {}"
   hidden_shown: "<b>{} модов скрыто, {} показано:</b>\n{}\n{}"
-  offchats: "<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>Саппорт (помощь)</b></a>\n\n<tg-emoji emoji-id=6019151079114021083>💬</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>Оффтоп (флуд)</b></a>\n\n<tg-emoji emoji-id=6019094432790354513>📢</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>Канал</b></a>"
+  offchats: "<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>Саппорт (помощь)</b></a>\n\n<tg-emoji emoji-id=6019151079114021083>💬</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>Оффтоп (флуд)</b></a>\n\n<tg-emoji emoji-id=6019094432790354513>📢</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>Канал</b></a>"
   _cls_doc: "Хелпа по модулям"
   partial_load: "<tg-emoji emoji-id=5355133243773435190>☝️</tg-emoji> <b>Юзербот еще грузится, не все моды видно</b>"
   not_exact: "<tg-emoji emoji-id=5355133243773435190>☝️</tg-emoji> <b>Точно не нашел, вот похожее</b>"
@@ -788,7 +788,7 @@ translate:
   _cfg_provider: "Какой провайдер перевода юзать"
 
 quickstart:
-  base: "✦ <b>Йоу, чат.</b> Твой юзербот <b>{}</b> теперь имба и готов раздавать стиль.\n\n<tg-emoji emoji-id=5008179613734537681>✨</tg-emoji> <b>Нужен хелп, бро?</b> Залетай в <a href=\"https://github.com/qeskabeep/syntax\">наш саппорт чат</a>. Мы хелпаем <b>вообще всем</b>, ноу кэп.\n\n<tg-emoji emoji-id=4940480187436369099>💁‍♀️</tg-emoji> <b>Быстрый гайд, бести:</b>\n\n<tg-emoji emoji-id=5456197350416486261>1️⃣</tg-emoji> <b>Дропай</b> <code>.help</code><b>, чтобы чекнуть список модулей</b>\n<tg-emoji emoji-id=5456261689026581678>2️⃣</tg-emoji> <b>Дропай</b> <code>.help &lt;Имя модуля/команда&gt;</code><b>, чтобы выкупить лор модуля</b>\n<tg-emoji emoji-id=5458366235886522404>3️⃣</tg-emoji> <b>Дропай</b> <code>.dlmod &lt;ссылка&gt;</code><b>, чтобы залутать модуль по ссылке</b>\n<tg-emoji emoji-id=5456207331920483861>4️⃣</tg-emoji> <b>Дропай</b> <code>.loadmod</code> <b>реплаем на файл, чтобы вытянуть из него модуль</b>\n<tg-emoji emoji-id=5456185418997340146>5️⃣</tg-emoji> <b>Дропай</b> <code>.unloadmod &lt;Имя модуля&gt;</code><b>, чтобы снести модуль</b>\n\n<tg-emoji emoji-id=5006173846827437045>💡</tg-emoji> <b>Syntax проходит вайб-чек и поддерживает модули от Hikka, Friendly-Telegram и GeekTG, ну и свои собственные, рил.</b>\n"
+  base: "✦ <b>Йоу, чат.</b> Твой юзербот <b>{}</b> теперь имба и готов раздавать стиль.\n\n<tg-emoji emoji-id=5008179613734537681>✨</tg-emoji> <b>Нужен хелп, бро?</b> Залетай в <a href=\"https://t.me/syntaxub\">наш саппорт чат</a>. Мы хелпаем <b>вообще всем</b>, ноу кэп.\n\n<tg-emoji emoji-id=4940480187436369099>💁‍♀️</tg-emoji> <b>Быстрый гайд, бести:</b>\n\n<tg-emoji emoji-id=5456197350416486261>1️⃣</tg-emoji> <b>Дропай</b> <code>.help</code><b>, чтобы чекнуть список модулей</b>\n<tg-emoji emoji-id=5456261689026581678>2️⃣</tg-emoji> <b>Дропай</b> <code>.help &lt;Имя модуля/команда&gt;</code><b>, чтобы выкупить лор модуля</b>\n<tg-emoji emoji-id=5458366235886522404>3️⃣</tg-emoji> <b>Дропай</b> <code>.dlmod &lt;ссылка&gt;</code><b>, чтобы залутать модуль по ссылке</b>\n<tg-emoji emoji-id=5456207331920483861>4️⃣</tg-emoji> <b>Дропай</b> <code>.loadmod</code> <b>реплаем на файл, чтобы вытянуть из него модуль</b>\n<tg-emoji emoji-id=5456185418997340146>5️⃣</tg-emoji> <b>Дропай</b> <code>.unloadmod &lt;Имя модуля&gt;</code><b>, чтобы снести модуль</b>\n\n<tg-emoji emoji-id=5006173846827437045>💡</tg-emoji> <b>Syntax проходит вайб-чек и поддерживает модули от Hikka, Friendly-Telegram и GeekTG, ну и свои собственные, рил.</b>\n"
   language_saved: "🇷🇺 Язык сохранил!"
   language: "🇷🇺 Русский (Рофл)"
   btn_support: "🥷 Саппорт"
@@ -887,7 +887,7 @@ loader_restrictor:
   q2_ans2: "Проверю код или покажу в чате поддержки с #check_scam"
   q2_ans3: "Спрошу автора, безопасен ли модуль, и поверю на слово"
   q2_ans4: "Поставлю на второй акк в этом же юзерботе, так безопаснее"
-  q2_hint: "«Модуль на тест» в лс — частая схема угона акков. Второй акк в том же юзерботе не спасёт: модуль получит доступ ко всему. Сомневаешься — кинь его в <a href=\"https://github.com/qeskabeep/syntax\">@syntax_talks</a> с #check_scam."
+  q2_hint: "«Модуль на тест» в лс — частая схема угона акков. Второй акк в том же юзерботе не спасёт: модуль получит доступ ко всему. Сомневаешься — кинь его в <a href=\"https://t.me/syntaxub\">@syntaxub</a> с #check_scam."
   q3: "Может ли модуль работать с файлами на сервере или устройстве, где крутится юзербот?"
   q3_ans1: "Не, модуль видит только Телегу, до других файлов не достанет"
   q3_ans2: "Только если Телега выдаст ему отдельное разрешение"

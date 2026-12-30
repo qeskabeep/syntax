@@ -138,16 +138,19 @@ class Quickstart(loader.Module):
                 "You can try solving this by leaving some channels/groups"
             )
 
-        await self.request_join(
-            "syntax_talks",
-            self.strings["join_reason"],
-        )
+        try:
+            await self.request_join(
+                "syntaxub",
+                self.strings["join_reason"],
+            )
+        except Exception:
+            logger.warning("Can't request to join support chat", exc_info=True)
 
         self.mark = lambda: [
             [
                 {
                     "text": self.strings["btn_support"],
-                    "url": "https://github.com/qeskabeep/syntax",
+                    "url": "https://t.me/syntaxub",
                 }
             ],
         ] + utils.chunks(

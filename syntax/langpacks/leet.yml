@@ -331,8 +331,8 @@ settings:
   aliases_cleared: "<tg-emoji emoji-id=5197474765387864959>👍</tg-emoji> <b>4ll 4l14535 r3m0v3d</b>."
   no_alias: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>4l145</b> <code>{}</code> <b>d035 n07 3x157</b>"
   db_cleared: "<tg-emoji emoji-id=5197474765387864959>👍</tg-emoji> <b>DB cl34r3d</b>"
-  syntax: "{} <b>{}.{}.{}</b> <i>{}</i>\n\n<tg-emoji emoji-id=5289608677244811430>📁</tg-emoji> <b>syntax-tl:</b> <i>{}</i>\n\n<tg-emoji emoji-id=5228879218363872764>⌨</tg-emoji> <b>D3v: <a href=\"https://t.me/zetgo\">@zetgo</a></b>"
-  rich_syntax_message: '<figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table bordered><tr><th>C0mp0n3nt</th><th>Curr3nt r3l3453</th></tr><tr><td><b>V3r510n</b></td><td><code>{version}</code></td></tr><tr><td><b>Bu1ld</b></td><td>{build}</td></tr><tr><td><b>Syntax TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>API l4y3r</b></td><td><code>{layer}</code></td></tr><tr><td><b>Curr3nt u53r</b></td><td><code>{current_user}</code></td></tr><tr><td><b>D3v3l0p3r</b></td><td><a href="https://t.me/zetgo">@zetgo</a></td></tr></table>'
+  syntax: "{} <b>{}.{}.{}</b> <i>{}</i>\n\n<tg-emoji emoji-id=5289608677244811430>📁</tg-emoji> <b>syntax-tl:</b> <i>{}</i>\n\n<tg-emoji emoji-id=5228879218363872764>⌨</tg-emoji> <b>D3v: <a href=\"https://github.com/qeskabeep\">qeskabeep</a></b>"
+  rich_syntax_message: '<figure><img src="{banner_url}"/></figure><h1>{platform} Userbot</h1><table bordered><tr><th>C0mp0n3nt</th><th>Curr3nt r3l3453</th></tr><tr><td><b>V3r510n</b></td><td><code>{version}</code></td></tr><tr><td><b>Bu1ld</b></td><td>{build}</td></tr><tr><td><b>Syntax TL</b></td><td><code>{htl_version}</code></td></tr><tr><td><b>API l4y3r</b></td><td><code>{layer}</code></td></tr><tr><td><b>Curr3nt u53r</b></td><td><code>{current_user}</code></td></tr><tr><td><b>D3v3l0p3r</b></td><td><a href="https://github.com/qeskabeep">qeskabeep</a></td></tr></table>'
   confirm_cleardb: "⚠️ <b>4LL s3771ng5 w1ll b3 d3l373d: pr3f1x35, 4l14535, c0nf1g5 & m0d d474. C0n71nu3?</b>"
   cleardb_confirm: "🗑 Cl34r DB"
   cancel: "🚫 C4nc3l"
@@ -564,7 +564,7 @@ help:
   help_lib: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>P4ck4g3</b> <code>{}</code> <b>15 4 l1b.</b>\n<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>L1b5 d0 n07 h4v3 d35cr1p710n5...</b>"
   developer: "<tg-emoji emoji-id=5287454910059654880>🫶</tg-emoji> D3v3l0p3r: {}"
   hidden_shown: "<b>H1dd3n: {}, sh0wn 4g41n: {}</b>\n{}\n{}"
-  offchats: "<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>Supp0r7 ch47</b></a>\n\n<tg-emoji emoji-id=6019151079114021083>💬</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>0ff70p ch47</b></a>\n\n<tg-emoji emoji-id=6019094432790354513>📢</tg-emoji> <a href=\"https://github.com/qeskabeep/syntax\"><b>0ff1c14l ch4nn3l</b></a>"
+  offchats: "<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>Supp0r7 ch47</b></a>\n\n<tg-emoji emoji-id=6019151079114021083>💬</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>0ff70p ch47</b></a>\n\n<tg-emoji emoji-id=6019094432790354513>📢</tg-emoji> <a href=\"https://t.me/syntaxub\"><b>0ff1c14l ch4nn3l</b></a>"
   partial_load: "<tg-emoji emoji-id=5355133243773435190>☝️</tg-emoji> <b>Us3rb07 15 n07 fully l04d3d, 50 n07 4ll m0dul35 r sh0wn</b>"
   not_exact: "<tg-emoji emoji-id=5355133243773435190>☝️</tg-emoji> <b>N0 3x4c7 m47ch 0ccurr3d, 50 7h3 cl05357 m0dul3 15 sh0wn 1n5734d. Ch3ck 7h3 n4m3; u53 help w17h0u7 4rg5 2 l157 4ll m0d5</b>"
   core_notice: "<tg-emoji emoji-id=5355133243773435190>☝️</tg-emoji> <b>7h15 15 4 c0r3 m0dul3. U c4n'7 unl04d 0r r3pl4c3 17</b>"
@@ -784,7 +784,7 @@ translate:
 
 quickstart:
   name: "Qu1ck574r7"
-  base: "✦ <b>H3110.</b> Y0ur <b>{}</b> us3rb0t 15 n0w 1n5t4113d.\n\n<tg-emoji emoji-id=5008179613734537681>✨</tg-emoji> <b>N33d h31p?</b> J01n <a href=\"https://github.com/qeskabeep/syntax\">0ur 5upp0rt ch4t</a>. W3 h31p <b>3v3ry0n3</b>.\n\n<tg-emoji emoji-id=4940480187436369099>💁‍♀️</tg-emoji> <b>Qu1ck Gu1d3:</b>\n\n<tg-emoji emoji-id=5456197350416486261>1️⃣</tg-emoji> <b>Wr1t3</b> <code>.help</code> <b>t0 533 th3 115t 0f m0du135</b>\n<tg-emoji emoji-id=5456261689026581678>2️⃣</tg-emoji> <b>Wr1t3</b> <code>.help &lt;Module name/command&gt;</code> <b>t0 533 th3 d35cr1pt10n 0f th3 m0du13</b>\n<tg-emoji emoji-id=5458366235886522404>3️⃣</tg-emoji> <b>Wr1t3</b> <code>.dlmod &lt;link&gt;</code> <b>t0 104d 4 m0du13 fr0m 4 11nk</b>\n<tg-emoji emoji-id=5456207331920483861>4️⃣</tg-emoji> <b>Wr1t3</b> <code>.loadmod</code> <b>45 4 r3p1y t0 4 f113 t0 104d 4 m0du13 fr0m 1t</b>\n<tg-emoji emoji-id=5456185418997340146>5️⃣</tg-emoji> <b>Wr1t3</b> <code>.unloadmod &lt;Module name&gt;</code> <b>t0 un104d 4 m0du13</b>\n\n<tg-emoji emoji-id=5006173846827437045>💡</tg-emoji> <b>H3r0ku 5upp0rt5 m0du135 fr0m H1kk4, Fr13nd1y-T313gr4m, 4nd G33kTG, 45 w311 45 1t5 0wn.</b>\n"
+  base: "✦ <b>H3110.</b> Y0ur <b>{}</b> us3rb0t 15 n0w 1n5t4113d.\n\n<tg-emoji emoji-id=5008179613734537681>✨</tg-emoji> <b>N33d h31p?</b> J01n <a href=\"https://t.me/syntaxub\">0ur 5upp0rt ch4t</a>. W3 h31p <b>3v3ry0n3</b>.\n\n<tg-emoji emoji-id=4940480187436369099>💁‍♀️</tg-emoji> <b>Qu1ck Gu1d3:</b>\n\n<tg-emoji emoji-id=5456197350416486261>1️⃣</tg-emoji> <b>Wr1t3</b> <code>.help</code> <b>t0 533 th3 115t 0f m0du135</b>\n<tg-emoji emoji-id=5456261689026581678>2️⃣</tg-emoji> <b>Wr1t3</b> <code>.help &lt;Module name/command&gt;</code> <b>t0 533 th3 d35cr1pt10n 0f th3 m0du13</b>\n<tg-emoji emoji-id=5458366235886522404>3️⃣</tg-emoji> <b>Wr1t3</b> <code>.dlmod &lt;link&gt;</code> <b>t0 104d 4 m0du13 fr0m 4 11nk</b>\n<tg-emoji emoji-id=5456207331920483861>4️⃣</tg-emoji> <b>Wr1t3</b> <code>.loadmod</code> <b>45 4 r3p1y t0 4 f113 t0 104d 4 m0du13 fr0m 1t</b>\n<tg-emoji emoji-id=5456185418997340146>5️⃣</tg-emoji> <b>Wr1t3</b> <code>.unloadmod &lt;Module name&gt;</code> <b>t0 un104d 4 m0du13</b>\n\n<tg-emoji emoji-id=5006173846827437045>💡</tg-emoji> <b>H3r0ku 5upp0rt5 m0du135 fr0m H1kk4, Fr13nd1y-T313gr4m, 4nd G33kTG, 45 w311 45 1t5 0wn.</b>\n"
   language_saved: "🇬🇧 L4ngu4g3 54v3d!"
   language: "🇬🇧 3ngl15h"
   btn_support: "🥷 Supp0r7 ch47"
@@ -882,7 +882,7 @@ loader_restrictor:
   q2_ans2: "Ch3ck 7h3 c0d3 0r 5h0w 17 1n 7h3 5upp0r7 ch47 74gg3d #check_scam"
   q2_ans3: "45k 7h3 4u7h0r 1f 17'5 54f3 4nd 74k3 7h31r w0rd f0r 17"
   q2_ans4: "1n574ll 17 0n 4 53c0nd 4cc0un7 1n 7h3 54m3 u53rb07, 7h47'5 54f3r"
-  q2_hint: "4 m0dul3 \"70 7357\" 1n DM5 15 4 c0mm0n 4cc0un7-7h3f7 7r1ck. 4 53c0nd 4cc0un7 1n 7h3 54m3 u53rb07 w0n'7 h3lp: 7h3 m0dul3 g375 4cc355 70 3v3ry7h1ng. Un5ur3? 5h0w 17 1n <a href=\"https://github.com/qeskabeep/syntax\">@syntax_talks</a> 74gg3d #check_scam."
+  q2_hint: "4 m0dul3 \"70 7357\" 1n DM5 15 4 c0mm0n 4cc0un7-7h3f7 7r1ck. 4 53c0nd 4cc0un7 1n 7h3 54m3 u53rb07 w0n'7 h3lp: 7h3 m0dul3 g375 4cc355 70 3v3ry7h1ng. Un5ur3? 5h0w 17 1n <a href=\"https://t.me/syntaxub\">@syntaxub</a> 74gg3d #check_scam."
   q3: "C4n 4 m0dul3 w0rk w17h f1l35 0n 7h3 53rv3r 0r d3v1c3 wh3r3 7h3 u53rb07 run5?"
   q3_ans1: "N0, 4 m0dul3 0nly 5335 73l3gr4m 4nd c4n'7 70uch 4ny f1l35 0n 7h3 d3v1c3"
   q3_ans2: "0nly 1f 73l3gr4m gr4n75 17 4 53p4r473 p3rm15510n"

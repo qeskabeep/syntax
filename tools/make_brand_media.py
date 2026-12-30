@@ -17,8 +17,23 @@ PAPER = (232, 222, 201)
 CREAM = (243, 235, 219)
 SAND = (185, 166, 135)
 
-FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+def _pick_font(candidates):
+    for path in candidates:
+        if os.path.exists(path):
+            return path
+    raise FileNotFoundError("No suitable font found")
+
+
+FONT_BOLD = _pick_font([
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "C:/Windows/Fonts/arialbd.ttf",
+    "C:/Windows/Fonts/segoeuib.ttf",
+])
+FONT_REG = _pick_font([
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "C:/Windows/Fonts/arial.ttf",
+    "C:/Windows/Fonts/segoeui.ttf",
+])
 
 REPO = "github.com/qeskabeep/syntax"
 
@@ -119,6 +134,16 @@ def main():
         "syntax_joined.jpg": ("заявка принята", "joined"),
         "syntax_join.jpg": ("новая заявка", "join request"),
         "syntax_declined.jpg": ("заявка отклонена", "declined"),
+        "syntax_autoupdate.jpg": ("автообновление", "autoupdate"),
+        "syntax_update.jpg": ("обновление", "update"),
+        "syntax_support.jpg": ("поддержка", "support chat"),
+        "syntax_help.jpg": ("помощь", "help"),
+        "syntax_profile.jpg": ("профиль", "profile"),
+        "syntax_restart.jpg": ("перезапуск", "restart"),
+        "syntax_security.jpg": ("безопасность", "security"),
+        "syntax_language.jpg": ("язык", "language"),
+        "syntax_prefix.jpg": ("префикс", "prefix"),
+        "syntax_modules.jpg": ("модули", "modules"),
     }
     for name, (title, sub) in cards.items():
         card(title, sub).save(os.path.join(MEDIA, name), quality=88)
