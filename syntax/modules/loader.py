@@ -752,7 +752,7 @@ class LoaderMod(loader.Module):
             self.strings["joined_channel"].format(
                 channel.username, utils.escape_html(channel.title)
             ),
-            photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_joined.jpg",
+            photo=utils.get_banner("syntax_joined.jpg"),
         )
 
     async def install_requirements(self, requirements: list):

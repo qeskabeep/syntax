@@ -51,7 +51,7 @@ class SyntaxBackupMod(loader.Module):
         if not self.get("period"):
             await self.inline.bot.send_photo(
                 self.tg_id,
-                photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_backup.jpg",
+                photo=utils.get_banner("syntax_backup.jpg"),
                 caption=self.strings["period"],
                 reply_markup=self.inline.generate_markup(
                     utils.chunks(

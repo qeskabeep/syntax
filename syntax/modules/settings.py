@@ -157,7 +157,7 @@ class CoreMod(loader.Module):
                 htl_version=herokutl.__version__,
                 layer=herokutl.tl.alltlobjects.LAYER,
                 current_user=getpass.getuser(),
-                banner_url="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_version.jpg",
+                banner_url=utils.get_banner("syntax_version.jpg"),
             )
             if branch_text:
                 rich_message += f"<footer>{branch_text.strip()}</footer>"
@@ -181,7 +181,7 @@ class CoreMod(loader.Module):
                 f"{herokutl.__version__} #{herokutl.tl.alltlobjects.LAYER}",
             )
             + (branch_text),
-            file="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_version.jpg",
+            file=utils.get_banner("syntax_version.jpg"),
             reply_to=getattr(message, "reply_to_msg_id", None),
         )
 
@@ -964,13 +964,13 @@ class CoreMod(loader.Module):
                 self.strings["choose_installation"],
                 message,
                 reply_markup=self._markup(),
-                photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_installation.jpg",
+                photo=utils.get_banner("syntax_installation.jpg"),
             )
         ):
 
             await self.client.send_file(
                 message.peer_id,
-                "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_installation.jpg",
+                utils.get_banner("syntax_installation.jpg"),
                 caption=self.strings["vds_install"],
                 reply_to=getattr(message, "reply_to_msg_id", None),
             )

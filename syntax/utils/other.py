@@ -36,6 +36,16 @@ parser = herokutl.utils.sanitize_parse_mode("html")
 logger = logging.getLogger(__name__)
 
 
+
+def get_banner(name: str) -> str:
+    """Return local path to a banner in assets/media, or its GitHub URL if missing"""
+    local = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "..", "assets", "media", name)
+    )
+    if os.path.exists(local):
+        return local
+    return "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/" + name
+
 def ensure_child_watcher():
     """Ensure the active asyncio policy can spawn subprocesses."""
     if sys.platform == "win32" or sys.version_info >= (3, 14):

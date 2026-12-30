@@ -130,7 +130,7 @@ class InlineStuff(loader.Module):
         match message.text:
             case "/start":
                 await message.answer_photo(
-                    "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_start.jpg",
+                    utils.get_banner("syntax_start.jpg"),
                     caption=self.strings["this_is_syntax"].format(
                         (
                             "✦"
@@ -163,7 +163,7 @@ class InlineStuff(loader.Module):
                     pass
                 else:
                     await message.answer_photo(
-                        "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_profile.jpg",
+                        utils.get_banner("syntax_profile.jpg"),
                         caption=self.strings["profile_cmd"].format(
                             prefix=utils.escape_html(self.get_prefix()),
                             ram_usage=utils.get_ram_usage(),
@@ -199,7 +199,7 @@ class InlineStuff(loader.Module):
     async def restart(self, call: InlineCall, message):
         await call.edit(
             self.strings["restart"],
-            photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_restart.jpg",
+            photo=utils.get_banner("syntax_restart.jpg"),
         )
         await self.invoke("restart", "-f", message=message, peer=self.inline.bot_id)
 

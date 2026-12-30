@@ -362,7 +362,7 @@ class Module:
                 "✖️ <b>Declined joining <a"
                 f' href="https://t.me/{channel.username}">{utils.escape_html(channel.title)}</a></b>'
             ),
-            photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_declined.jpg",
+            photo=utils.get_banner("syntax_declined.jpg"),
         )
 
     async def request_join(
@@ -426,7 +426,7 @@ class Module:
 
         await self.inline.bot.send_photo(
             self.tg_id,
-            "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_join.jpg",
+            utils.get_banner("syntax_join.jpg"),
             caption=(
                 self._client.loader.lookup("translations")
                 .strings("requested_join")

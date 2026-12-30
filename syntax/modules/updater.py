@@ -271,7 +271,7 @@ class UpdaterMod(loader.Module):
             if manual_update:
                 m = await self.inline.bot.send_photo(
                     self.tg_id,
-                    "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_update.jpg",
+                    utils.get_banner("syntax_update.jpg"),
                     caption=self.strings["update_required"].format(
                         current[:6],
                         '<a href="https://github.com/qeskabeep/syntax/compare/{}...{}">{}</a>'.format(
@@ -294,7 +294,7 @@ class UpdaterMod(loader.Module):
             else:
                 m = await self.inline.bot.send_photo(
                     self.tg_id,
-                    "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_update.jpg",
+                    utils.get_banner("syntax_update.jpg"),
                     caption=self.strings["autoupdate_notifier"].format(
                         self._pending[:6],
                         changelog,
@@ -588,7 +588,7 @@ class UpdaterMod(loader.Module):
                             "style": "danger",
                         },
                     ],
-                    photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_update.jpg",
+                    photo=utils.get_banner("syntax_update.jpg"),
                 ):
                     return
             except Exception:
@@ -708,27 +708,12 @@ class UpdaterMod(loader.Module):
                     ],
                 ]
             )
-            url = "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_autoupdate.jpg"
-            try:
-                await self.inline.bot.send_photo(
-                    self.tg_id,
-                    photo=url,
-                    caption=self.strings["autoupdate"],
-                    reply_markup=markup,
-                )
-            except Exception:
-                local = os.path.join(
-                    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                    "assets",
-                    "media",
-                    "syntax_autoupdate.jpg",
-                )
-                await self.inline.bot.send_photo(
-                    self.tg_id,
-                    photo=local,
-                    caption=self.strings["autoupdate"],
-                    reply_markup=markup,
-                )
+            await self.inline.bot.send_photo(
+                self.tg_id,
+                photo=utils.get_banner("syntax_autoupdate.jpg"),
+                caption=self.strings["autoupdate"],
+                reply_markup=markup,
+            )
 
     async def _add_folder(self):
         folders = await self._client(GetDialogFiltersRequest())
