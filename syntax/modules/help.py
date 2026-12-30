@@ -444,23 +444,15 @@ class Help(loader.Module):
 
             core = mod.__origin__.startswith("<core")
 
-            tmp += "\n{} <code>{}</code>".format(
+            tmp += "\n{} <b>{}</b>".format(
                 self.config["core_emoji"] if core else self.config["plain_emoji"], name
             )
-            first = True
 
             commands = [
                 name
                 for name, func in mod.commands.items()
                 if await self.allmodules.check_security(message, func) or force
             ]
-
-            for cmd in commands:
-                if first:
-                    tmp += f": ( {cmd}"
-                    first = False
-                else:
-                    tmp += f" | {cmd}"
 
             icommands = []
 
@@ -487,22 +479,12 @@ class Help(loader.Module):
                     if passed is True
                 ]
 
-            for cmd in icommands:
-                if first:
-                    tmp += f": ( 🤖 {cmd}"
-                    first = False
-                else:
-                    tmp += f" | 🤖 {cmd}"
+            parts = [f"<code>{cmd}</code>" for cmd in commands]
+            parts += [f"🤖 <code>{cmd}</code>" for cmd in icommands]
+            parts += [f"<code>{{{placeholder}}}</code>" for placeholder in placeholders]
 
-            for placeholder in placeholders:
-                if first:
-                    tmp += f": ( {{{placeholder}}}"
-                    first = False
-                else:
-                    tmp += f" | {{{placeholder}}}"
-
-            if commands or icommands or placeholders:
-                tmp += " )"
+            if parts:
+                tmp += "\n    " + " · ".join(parts)
                 if core:
                     core_ += [tmp]
                 else:
@@ -524,9 +506,12 @@ class Help(loader.Module):
                 )
                 + f"{self.config['desc_icon']} {reply}" 
             )
-            rich_core = "".join(f"<p>{item.strip()}</p>" for item in core_)
+            rich_core = "".join(
+                "<p>{}</p>".format(item.strip().replace("\n", "<br>"))
+                for item in core_
+            )
             rich_modules = "".join(
-                f"<p>{item.strip()}</p>"
+                "<p>{}</p>".format(item.strip().replace("\n", "<br>"))
                 for item in plain_ + (no_commands_ if force else [])
             )
             if only_core:
