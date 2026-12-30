@@ -588,6 +588,7 @@ class UpdaterMod(loader.Module):
                             "style": "danger",
                         },
                     ],
+                    photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_update.jpg",
                 ):
                     return
             except Exception:
@@ -687,31 +688,47 @@ class UpdaterMod(loader.Module):
 
     async def inline_ready(self):
         if not self.config["autoupdate"] and not self.get("autoupdate_answered", False):
-            await self.inline.bot.send_photo(
-                self.tg_id,
-                photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_autoupdate.jpg",
-                caption=self.strings["autoupdate"],
-                reply_markup=self.inline.generate_markup(
+            markup = self.inline.generate_markup(
+                [
                     [
-                        [
-                            {
-                                "text": self.strings["btn_autoupdate_on"],
-                                "callback": self._set_autoupdate_state,
-                                "args": (True,),
-                                "style": "success",
-                            }
-                        ],
-                        [
-                            {
-                                "text": self.strings["btn_autoupdate_off"],
-                                "callback": self._set_autoupdate_state,
-                                "args": (False,),
-                                "style": "danger",
-                            }
-                        ],
-                    ]
-                ),
+                        {
+                            "text": self.strings["btn_autoupdate_on"],
+                            "callback": self._set_autoupdate_state,
+                            "args": (True,),
+                            "style": "success",
+                        }
+                    ],
+                    [
+                        {
+                            "text": self.strings["btn_autoupdate_off"],
+                            "callback": self._set_autoupdate_state,
+                            "args": (False,),
+                            "style": "danger",
+                        }
+                    ],
+                ]
             )
+            url = "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_autoupdate.jpg"
+            try:
+                await self.inline.bot.send_photo(
+                    self.tg_id,
+                    photo=url,
+                    caption=self.strings["autoupdate"],
+                    reply_markup=markup,
+                )
+            except Exception:
+                local = os.path.join(
+                    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                    "assets",
+                    "media",
+                    "syntax_autoupdate.jpg",
+                )
+                await self.inline.bot.send_photo(
+                    self.tg_id,
+                    photo=local,
+                    caption=self.strings["autoupdate"],
+                    reply_markup=markup,
+                )
 
     async def _add_folder(self):
         folders = await self._client(GetDialogFiltersRequest())
