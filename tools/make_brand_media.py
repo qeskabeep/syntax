@@ -144,6 +144,7 @@ def main():
         "syntax_language.jpg": ("язык", "language"),
         "syntax_prefix.jpg": ("префикс", "prefix"),
         "syntax_modules.jpg": ("модули", "modules"),
+        "syntax_version.jpg": ("версия", "version"),
     }
     for name, (title, sub) in cards.items():
         card(title, sub).save(os.path.join(MEDIA, name), quality=88)

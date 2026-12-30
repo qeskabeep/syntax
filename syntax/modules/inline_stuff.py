@@ -163,7 +163,7 @@ class InlineStuff(loader.Module):
                     pass
                 else:
                     await message.answer_photo(
-                        "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_start.jpg",
+                        "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_profile.jpg",
                         caption=self.strings["profile_cmd"].format(
                             prefix=utils.escape_html(self.get_prefix()),
                             ram_usage=utils.get_ram_usage(),

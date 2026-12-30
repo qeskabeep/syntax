@@ -271,7 +271,7 @@ class UpdaterMod(loader.Module):
             if manual_update:
                 m = await self.inline.bot.send_photo(
                     self.tg_id,
-                    "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_updated.jpg",
+                    "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_update.jpg",
                     caption=self.strings["update_required"].format(
                         current[:6],
                         '<a href="https://github.com/qeskabeep/syntax/compare/{}...{}">{}</a>'.format(
@@ -294,7 +294,7 @@ class UpdaterMod(loader.Module):
             else:
                 m = await self.inline.bot.send_photo(
                     self.tg_id,
-                    "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_updated.jpg",
+                    "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_update.jpg",
                     caption=self.strings["autoupdate_notifier"].format(
                         self._pending[:6],
                         changelog,

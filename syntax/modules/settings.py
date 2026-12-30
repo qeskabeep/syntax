@@ -157,7 +157,7 @@ class CoreMod(loader.Module):
                 htl_version=herokutl.__version__,
                 layer=herokutl.tl.alltlobjects.LAYER,
                 current_user=getpass.getuser(),
-                banner_url="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_cmd.jpg",
+                banner_url="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_version.jpg",
             )
             if branch_text:
                 rich_message += f"<footer>{branch_text.strip()}</footer>"
@@ -181,7 +181,7 @@ class CoreMod(loader.Module):
                 f"{herokutl.__version__} #{herokutl.tl.alltlobjects.LAYER}",
             )
             + (branch_text),
-            file="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_cmd.jpg",
+            file="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_version.jpg",
             reply_to=getattr(message, "reply_to_msg_id", None),
         )
 
