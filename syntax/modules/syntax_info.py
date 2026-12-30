@@ -52,7 +52,7 @@ class SyntaxInfoMod(loader.Module):
             ),
             loader.ConfigValue(
                 "banner_url",
-                utils.get_banner("syntax_info.jpg"),
+                "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_info.jpg",
                 lambda: self.strings["_cfg_banner"],
                 validator=loader.validators.RandomLink(),
             ),

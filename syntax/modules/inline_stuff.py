@@ -197,10 +197,13 @@ class InlineStuff(loader.Module):
                 return
 
     async def restart(self, call: InlineCall, message):
-        await call.edit(
-            self.strings["restart"],
-            photo=utils.get_banner("syntax_restart.jpg"),
-        )
+        try:
+            await call.edit(
+                self.strings["restart"],
+                photo=utils.get_banner("syntax_restart.jpg"),
+            )
+        except Exception:
+            await call.edit(self.strings["restart"])
         await self.invoke("restart", "-f", message=message, peer=self.inline.bot_id)
 
     async def reset_prefix(self, call: InlineCall, message):

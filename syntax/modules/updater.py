@@ -567,16 +567,15 @@ class UpdaterMod(loader.Module):
                     upcoming = next(
                         repo.iter_commits(f"origin/{version.branch}", max_count=1)
                     ).hexsha
-                if self.inline.init_complete and await self.inline.form(
-                    message=message,
-                    text=(
+                if self.inline.init_complete:
+                    form_text = (
                         self.strings["update_confirm"].format(
                             current, current[:8], upcoming, upcoming[:8]
                         )
                         if upcoming != current
                         else self.strings["no_update"]
-                    ),
-                    reply_markup=[
+                    )
+                    form_markup = [
                         {
                             "text": self.strings["btn_update"],
                             "callback": self.inline_update,
@@ -587,10 +586,23 @@ class UpdaterMod(loader.Module):
                             "action": "close",
                             "style": "danger",
                         },
-                    ],
-                    photo=utils.get_banner("syntax_update.jpg"),
-                ):
-                    return
+                    ]
+                    shown = False
+                    with contextlib.suppress(Exception):
+                        shown = await self.inline.form(
+                            message=message,
+                            text=form_text,
+                            reply_markup=form_markup,
+                            photo="https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_update.jpg",
+                        )
+                    if not shown:
+                        shown = await self.inline.form(
+                            message=message,
+                            text=form_text,
+                            reply_markup=form_markup,
+                        )
+                    if shown:
+                        return
             except Exception:
                 logger.debug("Update confirmation unavailable", exc_info=True)
             await utils.answer(

@@ -61,7 +61,7 @@ class Help(loader.Module):
             ),
             loader.ConfigValue(
                 "banner_url",
-                utils.get_banner("syntax_cmd.jpg"),
+                "https://raw.githubusercontent.com/qeskabeep/syntax/refs/heads/main/assets/media/syntax_cmd.jpg",
                 lambda: self.strings["_cfg_banner_url"],
                 validator=loader.validators.RandomLink(),
             ),
