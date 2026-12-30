@@ -1082,10 +1082,10 @@ class Syntax:
             pref = client.syntax_db.get("syntax.main", "command_prefix", None)
 
             logo = (
-                r"  ___ _  _ _   _ _____  _  _   _\n"
-                r" / __| \| | | | |_   _|/ \| |_| |\n"
-                r" \__ \ .` | |_| | | | |\_/|  _  |\n"
-                r" |___/_|\_|\___/  |_| |_| |_| |_|\n"
+                "  ___ _  _ _   _ _____  _  _   _\n"
+                " / __| \\| | | | |_   _|/ \\| |_| |\n"
+                " \\__ \\ .` | |_| | | | |\\_/|  _  |\n"
+                " |___/_|\\_|\\___/  |_| |_| |_| |_|\n"
 
                 f"• Build: {build[:7]}\n"
                 f"• Version: {'.'.join(list(map(str, list(__version__))))}\n"
