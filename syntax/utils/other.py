@@ -252,7 +252,7 @@ def safe_getattr(obj, attr, default=None):
         return default
 
 
-ALLOWED_IDS_CHANNEL = "syntax_white"
+ALLOWED_IDS_CHANNEL = None
 ALLOWED_IDS_MESSAGE = 4
 _ALLOWED_IDS_CACHE = os.path.join(
     (
@@ -276,6 +276,9 @@ async def allowed_ids(client) -> list[int] | None:
     """
     from .._internal import private_write
 
+    if not ALLOWED_IDS_CHANNEL:
+        return None
+
     try:
         message = await client.get_messages(
             ALLOWED_IDS_CHANNEL, ids=ALLOWED_IDS_MESSAGE
@@ -286,7 +289,7 @@ async def allowed_ids(client) -> list[int] | None:
                 private_write(_ALLOWED_IDS_CACHE, json.dumps(ids))
             return ids
     except Exception:
-        logger.warning("Unable to load beta user list, using cache", exc_info=True)
+        logger.debug("Unable to load beta user list, using cache", exc_info=True)
 
     try:
         with open(_ALLOWED_IDS_CACHE, encoding="utf-8") as f:

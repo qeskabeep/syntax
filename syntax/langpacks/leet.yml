@@ -244,7 +244,7 @@ syntax_web:
   enter_new_number_format: "3n73r 7h3 ph0n3 numb3r 0f 7h3 N3W 4cc 1n 7h3 1n73rn4710n4l f0rm47 (3x, +79212345678):"
   login_failed: "🚫 <b>F41l3d 2 s4v3 7h3 n3w 4cc s35510n:</b> <code>{}</code>"
 syntax_backup:
-  period: "⌚️ <b>7h3 un17 «ALPHA»</b> cr34735 r3gul4r b4ckup5 0f 7h3 DB & m0d5. U c4n ch4ng3 7h15 l473r w17h 7h3 set_backup_period cmd.\n\nS3l3c7 7h3 b4ckup fr3qu3ncy."
+  period: "⌚️ <b>Syntax</b> cr34735 r3gul4r b4ckup5 0f 7h3 DB & m0d5. U c4n ch4ng3 7h15 l473r w17h 7h3 set_backup_period cmd.\n\nS3l3c7 7h3 b4ckup fr3qu3ncy."
   saved: "✅ 4n 4u70 b4ckup w1ll b3 cr3473d 3v3ry {hours} h. 7h3 n3w v4lu3 74k35 3ff3c7 4f73r 7h3 n3x7 b4ckup 0r 4 r3574r7. Ch4ng3: <code>{prefix}set_backup_period &lt;hours&gt;</code>"
   saved_bot: "✅ 4n 4u70 b4ckup w1ll b3 cr3473d 3v3ry {hours} h. Ch4ng3: {prefix}set_backup_period <hours>"
   never: "✅ 4u70 b4ckup5 r d154bl3d. 2 3n4bl3 7h3m 4g41n: <code>{prefix}set_backup_period 24</code> (numb3r 0f hr5)."

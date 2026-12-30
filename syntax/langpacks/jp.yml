@@ -244,7 +244,7 @@ syntax_web:
   enter_new_number_format: "【新しい】アカウントの電話番号を国際形式で入力してください（例: +79212345678）:"
   login_failed: "🚫 <b>新しいアカウントのセッションを保存できませんでした:</b> <code>{}</code>"
 syntax_backup:
-  period: "⌚️ <b>ユニット «ALPHA»</b> は、データベースとモジュールの定期的なバックアップを作成します。この設定は後で set_backup_period コマンドで変更できます。\n\nバックアップの頻度を選択してください。"
+  period: "⌚️ <b>Syntax</b> は、データベースとモジュールの定期的なバックアップを作成します。この設定は後で set_backup_period コマンドで変更できます。\n\nバックアップの頻度を選択してください。"
   saved: "✅ 自動バックアップは {hours} 時間ごとに作成されます。新しい値は次回のバックアップ後または再起動後に反映されます。変更: <code>{prefix}set_backup_period &lt;時間&gt;</code>"
   saved_bot: "✅ 自動バックアップは {hours} 時間ごとに作成されます。変更: {prefix}set_backup_period <時間>"
   never: "✅ 自動バックアップを無効にしました。再び有効にするには: <code>{prefix}set_backup_period 24</code> (時間数)。"

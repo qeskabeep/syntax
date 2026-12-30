@@ -16,10 +16,10 @@
 # Do not delete this file, it will cause errors.
 
 __author__ = "Dan Gazizullin"
-__ForkAuthor__ = "Codrago"
-__contact__ = "me@hikariatama.ru"
+__ForkAuthor__ = "qeska"
+__contact__ = "https://t.me/syntaxub"
 __copyright__ = "Copyright 2022, Dan Gazizullin"
 __credits__ = ["LonamiWebs", "penn5"]
 __license__ = "AGPLv3"
-__maintainer__ = "developer"
+__maintainer__ = "qeskabeep"
 __status__ = "Production"

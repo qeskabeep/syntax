@@ -244,7 +244,7 @@ syntax_web:
   enter_new_number_format: "Enter NEW account phone number, international format (e.g. +79212345678):"
   login_failed: "🚫 <b>Failed to save new account session:</b> <code>{}</code>"
 syntax_backup:
-  period: "⌚️ <b>Backup Crontab «ALPHA».</b> Regular DB + mods dumps. Modify later: set_backup_period.\n\nSet interval."
+  period: "⌚️ <b>Syntax Backup.</b> Regular DB + mods dumps. Modify later: set_backup_period.\n\nSet interval."
   saved: "✅ Crontab: every {hours} h. Applies after next backup or restart. Modify: <code>{prefix}set_backup_period &lt;hours&gt;</code>"
   saved_bot: "✅ Crontab: every {hours} h. Modify: {prefix}set_backup_period <hours>"
   never: "✅ Cron job disabled. Re-enable: <code>{prefix}set_backup_period 24</code> (hours)."
