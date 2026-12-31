@@ -34,6 +34,18 @@ from ..types import SyntaxReplyMarkup
 ROW_SIZE = 3
 NUM_ROWS = 5
 
+MAIN_OPTIONS = (
+    "rich_mode",
+    "banner_url",
+    "media_quote",
+    "custom_message",
+    "ping_emoji",
+    "cfg_emoji",
+    "alias_emoji",
+    "keep_message_state",
+    "allow_nonstandart_prefixes",
+)
+
 
 class _InlineFormDraft:
     inline_message_id = None
@@ -96,6 +108,17 @@ class SyntaxConfigMod(loader.Module):
         )
 
     @staticmethod
+    def _is_main_option(option: str) -> bool:
+        name = option.lower()
+        return any(hint in name for hint in MAIN_OPTIONS)
+
+    def _is_hidden_option(self, mod: str, option: str) -> bool:
+        validator = self.lookup(mod).config._config[option].validator
+        return bool(
+            validator and validator.internal_id == "Hidden"
+        ) or self._is_main_option(option)
+
+    @staticmethod
     def prep_value(value: typing.Any) -> typing.Any:
         if isinstance(value, str):
             return f"<b><code>{utils.escape_html(value.strip())}</code></b>"
@@ -122,13 +145,9 @@ class SyntaxConfigMod(loader.Module):
 
     def _get_value(self, mod: str, option: str) -> str:
         return (
-            self.prep_value(self.lookup(mod).config[option])
-            if (
-                not self.lookup(mod).config._config[option].validator
-                or self.lookup(mod).config._config[option].validator.internal_id
-                != "Hidden"
-            )
-            else self.hide_value(self.lookup(mod).config[option])
+            self.hide_value(self.lookup(mod).config[option])
+            if self._is_hidden_option(mod, option)
+            else self.prep_value(self.lookup(mod).config[option])
         )
 
     def _get_inline_value(self, mod: str, option: str, limit: int = 2500) -> str:
@@ -185,7 +204,10 @@ class SyntaxConfigMod(loader.Module):
         mod: str,
         option: str,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ) -> dict:
+        if main_only:
+            return {"obj_type": obj_type, "main_only": True}
         kwargs = {"obj_type": obj_type}
         cat = self.lookup(mod).config.get_category(option)
         if cat is not None:
@@ -234,6 +256,7 @@ class SyntaxConfigMod(loader.Module):
         option: str,
         inline_message_id: str | None = None,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ):
         try:
             self.lookup(mod).config[option] = query
@@ -243,7 +266,12 @@ class SyntaxConfigMod(loader.Module):
                 reply_markup={
                     "text": self.strings["try_again"],
                     "callback": self.inline__configure_option,
-                    "kwargs": {"obj_type": obj_type, "mod": mod, "config_opt": option},
+                    "kwargs": {
+                        "obj_type": obj_type,
+                        "main_only": main_only,
+                        "mod": mod,
+                        "config_opt": option,
+                    },
                 },
             )
             return
@@ -260,10 +288,14 @@ class SyntaxConfigMod(loader.Module):
                 [
                     {
                         "text": self.strings["back_btn"],
-                        "callback": self.inline__configure,
-                        "args": (mod,),
+                        "callback": (
+                            self.inline__global_config
+                            if main_only
+                            else self.inline__configure
+                        ),
+                        "args": () if main_only else (mod,),
                         "style": "primary",
-                        "kwargs": self._guess_back_to_page(mod, option, obj_type),
+                        "kwargs": self._guess_back_to_page(mod, option, obj_type, main_only),
                     },
                     {
                         "text": self.strings["close_btn"],
@@ -281,6 +313,7 @@ class SyntaxConfigMod(loader.Module):
         mod: str,
         option: str,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ):
         mod_instance = self.lookup(mod)
         mod_instance.config[option] = mod_instance.config.getdef(option)
@@ -297,10 +330,14 @@ class SyntaxConfigMod(loader.Module):
                 [
                     {
                         "text": self.strings["back_btn"],
-                        "callback": self.inline__configure,
-                        "args": (mod,),
+                        "callback": (
+                            self.inline__global_config
+                            if main_only
+                            else self.inline__configure
+                        ),
+                        "args": () if main_only else (mod,),
                         "style": "primary",
-                        "kwargs": self._guess_back_to_page(mod, option, obj_type),
+                        "kwargs": self._guess_back_to_page(mod, option, obj_type, main_only),
                     },
                     {
                         "text": self.strings["close_btn"],
@@ -318,6 +355,7 @@ class SyntaxConfigMod(loader.Module):
         option: str,
         value: bool,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ):
         if self._is_dangerous_option(mod, option):
             key = f"{mod}:{option}:{value}"
@@ -339,7 +377,12 @@ class SyntaxConfigMod(loader.Module):
                 reply_markup={
                     "text": self.strings["try_again"],
                     "callback": self.inline__configure_option,
-                    "kwargs": {"obj_type": obj_type, "mod": mod, "config_opt": option},
+                    "kwargs": {
+                        "obj_type": obj_type,
+                        "main_only": main_only,
+                        "mod": mod,
+                        "config_opt": option,
+                    },
                 },
             )
             return
@@ -371,11 +414,7 @@ class SyntaxConfigMod(loader.Module):
                 utils.escape_html(mod),
                 utils.escape_html(self.lookup(mod).config.getdoc(option)),
                 self.prep_value(self.lookup(mod).config.getdef(option)),
-                (
-                    self.prep_value(self.lookup(mod).config[option])
-                    if not validator or validator.internal_id != "Hidden"
-                    else self.hide_value(self.lookup(mod).config[option])
-                ),
+                self._get_value(mod, option),
                 (
                     self.strings["typehint"].format(
                         doc,
@@ -385,7 +424,9 @@ class SyntaxConfigMod(loader.Module):
                     else ""
                 ),
             ),
-            reply_markup=self._generate_bool_markup(mod, option, obj_type),
+            reply_markup=self._generate_bool_markup(
+                mod, option, obj_type, main_only
+            ),
         )
 
         await call.answer("✅")
@@ -395,6 +436,7 @@ class SyntaxConfigMod(loader.Module):
         mod: str,
         option: str,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ) -> list:
         return [
             [
@@ -404,7 +446,7 @@ class SyntaxConfigMod(loader.Module):
                             "text": f"❌ {self.strings['set']} False",
                             "callback": self.inline__set_bool,
                             "args": (mod, option, False),
-                            "kwargs": {"obj_type": obj_type},
+                            "kwargs": {"obj_type": obj_type, "main_only": main_only},
                         }
                     ]
                     if self.lookup(mod).config[option]
@@ -413,7 +455,7 @@ class SyntaxConfigMod(loader.Module):
                             "text": f"✅ {self.strings['set']} True",
                             "callback": self.inline__set_bool,
                             "args": (mod, option, True),
-                            "kwargs": {"obj_type": obj_type},
+                            "kwargs": {"obj_type": obj_type, "main_only": main_only},
                         }
                     ]
                 )
@@ -425,7 +467,7 @@ class SyntaxConfigMod(loader.Module):
                             "text": self.strings["set_default_btn"],
                             "callback": self.inline__reset_default,
                             "args": (mod, option),
-                            "kwargs": {"obj_type": obj_type},
+                            "kwargs": {"obj_type": obj_type, "main_only": main_only},
                         }
                     ]
                     if self.lookup(mod).config[option]
@@ -436,10 +478,14 @@ class SyntaxConfigMod(loader.Module):
             [
                 {
                     "text": self.strings["back_btn"],
-                    "callback": self.inline__configure,
-                    "args": (mod,),
+                    "callback": (
+                        self.inline__global_config
+                        if main_only
+                        else self.inline__configure
+                    ),
+                    "args": () if main_only else (mod,),
                     "style": "primary",
-                    "kwargs": self._guess_back_to_page(mod, option, obj_type),
+                    "kwargs": self._guess_back_to_page(mod, option, obj_type, main_only),
                 },
                 {
                     "text": self.strings["close_btn"],
@@ -457,6 +503,7 @@ class SyntaxConfigMod(loader.Module):
         option: str,
         inline_message_id: str | None = None,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ):
         try:
             with contextlib.suppress(Exception):
@@ -475,7 +522,12 @@ class SyntaxConfigMod(loader.Module):
                 reply_markup={
                     "text": self.strings["try_again"],
                     "callback": self.inline__configure_option,
-                    "kwargs": {"obj_type": obj_type, "mod": mod, "config_opt": option},
+                    "kwargs": {
+                        "obj_type": obj_type,
+                        "main_only": main_only,
+                        "mod": mod,
+                        "config_opt": option,
+                    },
                 },
             )
             return
@@ -492,10 +544,14 @@ class SyntaxConfigMod(loader.Module):
                 [
                     {
                         "text": self.strings["back_btn"],
-                        "callback": self.inline__configure,
-                        "args": (mod,),
+                        "callback": (
+                            self.inline__global_config
+                            if main_only
+                            else self.inline__configure
+                        ),
+                        "args": () if main_only else (mod,),
                         "style": "primary",
-                        "kwargs": self._guess_back_to_page(mod, option, obj_type),
+                        "kwargs": self._guess_back_to_page(mod, option, obj_type, main_only),
                     },
                     {
                         "text": self.strings["close_btn"],
@@ -515,6 +571,7 @@ class SyntaxConfigMod(loader.Module):
         option: str,
         inline_message_id: str | None = None,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ):
         try:
             with contextlib.suppress(Exception):
@@ -544,7 +601,12 @@ class SyntaxConfigMod(loader.Module):
                 reply_markup={
                     "text": self.strings["try_again"],
                     "callback": self.inline__configure_option,
-                    "kwargs": {"obj_type": obj_type, "mod": mod, "config_opt": option},
+                    "kwargs": {
+                        "obj_type": obj_type,
+                        "main_only": main_only,
+                        "mod": mod,
+                        "config_opt": option,
+                    },
                 },
             )
             return
@@ -561,10 +623,14 @@ class SyntaxConfigMod(loader.Module):
                 [
                     {
                         "text": self.strings["back_btn"],
-                        "callback": self.inline__configure,
-                        "args": (mod,),
+                        "callback": (
+                            self.inline__global_config
+                            if main_only
+                            else self.inline__configure
+                        ),
+                        "args": () if main_only else (mod,),
                         "style": "primary",
-                        "kwargs": self._guess_back_to_page(mod, option, obj_type),
+                        "kwargs": self._guess_back_to_page(mod, option, obj_type, main_only),
                     },
                     {
                         "text": self.strings["close_btn"],
@@ -582,6 +648,7 @@ class SyntaxConfigMod(loader.Module):
         mod: str,
         option: str,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ) -> list:
         return [
             [
@@ -590,7 +657,7 @@ class SyntaxConfigMod(loader.Module):
                     "input": self.strings["enter_value_desc"],
                     "handler": self.inline__set_config,
                     "args": (mod, option, call.inline_message_id),
-                    "kwargs": {"obj_type": obj_type},
+                    "kwargs": {"obj_type": obj_type, "main_only": main_only},
                 }
             ],
             [
@@ -601,7 +668,7 @@ class SyntaxConfigMod(loader.Module):
                             "input": self.strings["remove_item_desc"],
                             "handler": self.inline__remove_item,
                             "args": (mod, option, call.inline_message_id),
-                            "kwargs": {"obj_type": obj_type},
+                            "kwargs": {"obj_type": obj_type, "main_only": main_only},
                         },
                     ]
                     if self.lookup(mod).config[option]
@@ -612,7 +679,7 @@ class SyntaxConfigMod(loader.Module):
                     "input": self.strings["add_item_desc"],
                     "handler": self.inline__add_item,
                     "args": (mod, option, call.inline_message_id),
-                    "kwargs": {"obj_type": obj_type},
+                    "kwargs": {"obj_type": obj_type, "main_only": main_only},
                 },
             ],
             [
@@ -622,7 +689,7 @@ class SyntaxConfigMod(loader.Module):
                             "text": self.strings["set_default_btn"],
                             "callback": self.inline__reset_default,
                             "args": (mod, option),
-                            "kwargs": {"obj_type": obj_type},
+                            "kwargs": {"obj_type": obj_type, "main_only": main_only},
                         }
                     ]
                     if self.lookup(mod).config[option]
@@ -633,10 +700,14 @@ class SyntaxConfigMod(loader.Module):
             [
                 {
                     "text": self.strings["back_btn"],
-                    "callback": self.inline__configure,
-                    "args": (mod,),
+                    "callback": (
+                        self.inline__global_config
+                        if main_only
+                        else self.inline__configure
+                    ),
+                    "args": () if main_only else (mod,),
                     "style": "primary",
-                    "kwargs": self._guess_back_to_page(mod, option, obj_type),
+                    "kwargs": self._guess_back_to_page(mod, option, obj_type, main_only),
                 },
                 {
                     "text": self.strings["close_btn"],
@@ -653,6 +724,7 @@ class SyntaxConfigMod(loader.Module):
         option: str,
         value: bool,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ):
         try:
             self.lookup(mod).config[option] = value
@@ -662,7 +734,12 @@ class SyntaxConfigMod(loader.Module):
                 reply_markup={
                     "text": self.strings["try_again"],
                     "callback": self.inline__configure_option,
-                    "kwargs": {"obj_type": obj_type, "mod": mod, "config_opt": option},
+                    "kwargs": {
+                        "obj_type": obj_type,
+                        "main_only": main_only,
+                        "mod": mod,
+                        "config_opt": option,
+                    },
                 },
             )
             return
@@ -679,10 +756,14 @@ class SyntaxConfigMod(loader.Module):
                 [
                     {
                         "text": self.strings["back_btn"],
-                        "callback": self.inline__configure,
-                        "args": (mod,),
+                        "callback": (
+                            self.inline__global_config
+                            if main_only
+                            else self.inline__configure
+                        ),
+                        "args": () if main_only else (mod,),
                         "style": "primary",
-                        "kwargs": self._guess_back_to_page(mod, option, obj_type),
+                        "kwargs": self._guess_back_to_page(mod, option, obj_type, main_only),
                     },
                     {
                         "text": self.strings["close_btn"],
@@ -702,6 +783,7 @@ class SyntaxConfigMod(loader.Module):
         option: str,
         value: bool,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ):
         try:
             if value in self.lookup(mod).config._config[option].value:
@@ -716,13 +798,23 @@ class SyntaxConfigMod(loader.Module):
                 reply_markup={
                     "text": self.strings["try_again"],
                     "callback": self.inline__configure_option,
-                    "kwargs": {"obj_type": obj_type, "mod": mod, "config_opt": option},
+                    "kwargs": {
+                        "obj_type": obj_type,
+                        "main_only": main_only,
+                        "mod": mod,
+                        "config_opt": option,
+                    },
                 },
             )
             return
 
         await self.inline__configure_option(
-            call, mod=mod, config_opt=option, force_hidden=False, obj_type=obj_type
+            call,
+            mod=mod,
+            config_opt=option,
+            force_hidden=False,
+            obj_type=obj_type,
+            main_only=main_only,
         )
         await call.answer("✅")
 
@@ -732,6 +824,7 @@ class SyntaxConfigMod(loader.Module):
         mod: str,
         option: str,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ) -> list:
         possible_values = list(
             self.lookup(mod)
@@ -745,7 +838,7 @@ class SyntaxConfigMod(loader.Module):
                     "input": self.strings["enter_value_desc"],
                     "handler": self.inline__set_config,
                     "args": (mod, option, call.inline_message_id),
-                    "kwargs": {"obj_type": obj_type},
+                    "kwargs": {"obj_type": obj_type, "main_only": main_only},
                 }
             ],
             *utils.chunks(
@@ -776,7 +869,7 @@ class SyntaxConfigMod(loader.Module):
                             "text": self.strings["set_default_btn"],
                             "callback": self.inline__reset_default,
                             "args": (mod, option),
-                            "kwargs": {"obj_type": obj_type},
+                            "kwargs": {"obj_type": obj_type, "main_only": main_only},
                         }
                     ]
                     if self.lookup(mod).config[option]
@@ -787,10 +880,14 @@ class SyntaxConfigMod(loader.Module):
             [
                 {
                     "text": self.strings["back_btn"],
-                    "callback": self.inline__configure,
-                    "args": (mod,),
+                    "callback": (
+                        self.inline__global_config
+                        if main_only
+                        else self.inline__configure
+                    ),
+                    "args": () if main_only else (mod,),
                     "style": "primary",
-                    "kwargs": self._guess_back_to_page(mod, option, obj_type),
+                    "kwargs": self._guess_back_to_page(mod, option, obj_type, main_only),
                 },
                 {
                     "text": self.strings["close_btn"],
@@ -806,6 +903,7 @@ class SyntaxConfigMod(loader.Module):
         mod: str,
         option: str,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ) -> list:
         possible_values = list(
             self.lookup(mod)
@@ -819,7 +917,7 @@ class SyntaxConfigMod(loader.Module):
                     "input": self.strings["enter_value_desc"],
                     "handler": self.inline__set_config,
                     "args": (mod, option, call.inline_message_id),
-                    "kwargs": {"obj_type": obj_type},
+                    "kwargs": {"obj_type": obj_type, "main_only": main_only},
                 }
             ],
             *utils.chunks(
@@ -850,7 +948,7 @@ class SyntaxConfigMod(loader.Module):
                             "text": self.strings["set_default_btn"],
                             "callback": self.inline__reset_default,
                             "args": (mod, option),
-                            "kwargs": {"obj_type": obj_type},
+                            "kwargs": {"obj_type": obj_type, "main_only": main_only},
                         }
                     ]
                     if self.lookup(mod).config[option]
@@ -861,10 +959,14 @@ class SyntaxConfigMod(loader.Module):
             [
                 {
                     "text": self.strings["back_btn"],
-                    "callback": self.inline__configure,
-                    "args": (mod,),
+                    "callback": (
+                        self.inline__global_config
+                        if main_only
+                        else self.inline__configure
+                    ),
+                    "args": () if main_only else (mod,),
                     "style": "primary",
-                    "kwargs": self._guess_back_to_page(mod, option, obj_type),
+                    "kwargs": self._guess_back_to_page(mod, option, obj_type, main_only),
                 },
                 {
                     "text": self.strings["close_btn"],
@@ -882,8 +984,10 @@ class SyntaxConfigMod(loader.Module):
         config_opt: str = "",
         force_hidden: bool = False,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ):
         module = self.lookup(mod)
+        is_sensitive = self._is_hidden_option(mod, config_opt)
         args = [
             utils.escape_html(config_opt),
             utils.escape_html(mod),
@@ -891,17 +995,12 @@ class SyntaxConfigMod(loader.Module):
             self.prep_value(module.config.getdef(config_opt)),
             (
                 self.prep_value(module.config[config_opt])
-                if not module.config._config[config_opt].validator
-                or module.config._config[config_opt].validator.internal_id != "Hidden"
-                or force_hidden
+                if not is_sensitive or force_hidden
                 else self.hide_value(module.config[config_opt])
             ),
         ]
 
-        if (
-            module.config._config[config_opt].validator
-            and module.config._config[config_opt].validator.internal_id == "Hidden"
-        ):
+        if is_sensitive:
             additonal_button_row = (
                 [
                     [
@@ -910,6 +1009,7 @@ class SyntaxConfigMod(loader.Module):
                             "callback": self.inline__configure_option,
                             "kwargs": {
                                 "obj_type": obj_type,
+                                "main_only": main_only,
                                 "mod": mod,
                                 "config_opt": config_opt,
                                 "force_hidden": False,
@@ -925,6 +1025,7 @@ class SyntaxConfigMod(loader.Module):
                             "callback": self.inline__configure_option,
                             "kwargs": {
                                 "obj_type": obj_type,
+                                "main_only": main_only,
                                 "mod": mod,
                                 "config_opt": config_opt,
                                 "force_hidden": True,
@@ -980,6 +1081,7 @@ class SyntaxConfigMod(loader.Module):
                     config_opt=config_opt,
                     force_hidden=force_hidden,
                     obj_type=obj_type,
+                    main_only=main_only,
                 ),
             )
             match validator.internal_id:
@@ -988,7 +1090,9 @@ class SyntaxConfigMod(loader.Module):
                         text,
                         reply_markup=additonal_button_row
                         + self._put_pagination_before_nav(
-                            self._generate_bool_markup(mod, config_opt, obj_type),
+                            self._generate_bool_markup(
+                                mod, config_opt, obj_type, main_only
+                            ),
                             pagination,
                         ),
                     )
@@ -999,7 +1103,7 @@ class SyntaxConfigMod(loader.Module):
                         reply_markup=additonal_button_row
                         + self._put_pagination_before_nav(
                             self._generate_series_markup(
-                                call, mod, config_opt, obj_type
+                                call, mod, config_opt, obj_type, main_only
                             ),
                             pagination,
                         ),
@@ -1011,7 +1115,7 @@ class SyntaxConfigMod(loader.Module):
                         reply_markup=additonal_button_row
                         + self._put_pagination_before_nav(
                             self._generate_choice_markup(
-                                call, mod, config_opt, obj_type
+                                call, mod, config_opt, obj_type, main_only
                             ),
                             pagination,
                         ),
@@ -1023,7 +1127,7 @@ class SyntaxConfigMod(loader.Module):
                         reply_markup=additonal_button_row
                         + self._put_pagination_before_nav(
                             self._generate_multi_choice_markup(
-                                call, mod, config_opt, obj_type
+                                call, mod, config_opt, obj_type, main_only
                             ),
                             pagination,
                         ),
@@ -1062,7 +1166,7 @@ class SyntaxConfigMod(loader.Module):
                         "input": self.strings["enter_value_desc"],
                         "handler": self.inline__set_config,
                         "args": (mod, config_opt, call.inline_message_id),
-                        "kwargs": {"obj_type": obj_type},
+                        "kwargs": {"obj_type": obj_type, "main_only": main_only},
                     }
                 ],
                 [
@@ -1070,17 +1174,21 @@ class SyntaxConfigMod(loader.Module):
                         "text": self.strings["set_default_btn"],
                         "callback": self.inline__reset_default,
                         "args": (mod, config_opt),
-                        "kwargs": {"obj_type": obj_type},
+                        "kwargs": {"obj_type": obj_type, "main_only": main_only},
                     }
                 ],
                 *pagination,
                 [
                     {
                         "text": self.strings["back_btn"],
-                        "callback": self.inline__configure,
-                        "args": (mod,),
+                        "callback": (
+                            self.inline__global_config
+                            if main_only
+                            else self.inline__configure
+                        ),
+                        "args": () if main_only else (mod,),
                         "style": "primary",
-                        "kwargs": self._guess_back_to_page(mod, config_opt, obj_type),
+                        "kwargs": self._guess_back_to_page(mod, config_opt, obj_type, main_only),
                     },
                     {
                         "text": self.strings["close_btn"],
@@ -1099,6 +1207,7 @@ class SyntaxConfigMod(loader.Module):
         obj_type: bool | str = False,
         folder: str | None = None,
         category: str | None = None,
+        main_only: bool = False,
     ):
         await self.inline__configure(
             call,
@@ -1107,6 +1216,7 @@ class SyntaxConfigMod(loader.Module):
             obj_type=obj_type,
             folder=folder,
             category=category,
+            main_only=main_only,
         )
 
     async def inline__configure(
@@ -1117,6 +1227,7 @@ class SyntaxConfigMod(loader.Module):
         obj_type: bool | str = False,
         folder: str | None = None,
         category: str | None = None,
+        main_only: bool = False,
     ):
 
         module = self.lookup(mod)
@@ -1167,6 +1278,7 @@ class SyntaxConfigMod(loader.Module):
                     self.inline__configure_page,
                     mod=mod,
                     obj_type=obj_type,
+                    main_only=main_only,
                     category=category,
                 ),
             )
@@ -1198,7 +1310,7 @@ class SyntaxConfigMod(loader.Module):
                             "callback": self.inline__configure,
                             "args": (mod,),
                             "style": "primary",
-                            "kwargs": {"obj_type": obj_type},
+                            "kwargs": {"obj_type": obj_type, "main_only": main_only},
                         },
                         close_btn,
                     ]
@@ -1254,7 +1366,7 @@ class SyntaxConfigMod(loader.Module):
                             "text": self.strings["back_btn"],
                             "callback": self.inline__global_config,
                             "style": "primary",
-                            "kwargs": {"obj_type": obj_type},
+                            "kwargs": {"obj_type": obj_type, "main_only": main_only},
                         },
                         close_btn,
                     ]
@@ -1284,7 +1396,12 @@ class SyntaxConfigMod(loader.Module):
                     {
                         "text": opt,
                         "callback": self.inline__configure_option,
-                        "kwargs": {"obj_type": obj_type, "mod": mod, "config_opt": opt},
+                        "kwargs": {
+                                    "obj_type": obj_type,
+                                    "main_only": main_only,
+                                    "mod": mod,
+                                    "config_opt": opt,
+                                },
                     }
                     for opt in visible
                 ]
@@ -1308,7 +1425,11 @@ class SyntaxConfigMod(loader.Module):
                         "text": f"📂 {section_name}",
                         "callback": self.inline__configure,
                         "args": (mod,),
-                        "kwargs": {"obj_type": obj_type, "category": section_name},
+                        "kwargs": {
+                            "obj_type": obj_type,
+                            "main_only": main_only,
+                            "category": section_name,
+                        },
                     }
                 )
 
@@ -1321,7 +1442,12 @@ class SyntaxConfigMod(loader.Module):
         text, pagination = self._paginate_text_markup(
             text,
             page,
-            functools.partial(self.inline__configure_page, mod=mod, obj_type=obj_type),
+            functools.partial(
+                self.inline__configure_page,
+                mod=mod,
+                obj_type=obj_type,
+                main_only=main_only,
+            ),
         )
 
         await call.edit(
@@ -1334,7 +1460,7 @@ class SyntaxConfigMod(loader.Module):
                         "text": self.strings["back_btn"],
                         "callback": self.inline__global_config,
                         "style": "primary",
-                        "kwargs": {"obj_type": obj_type},
+                        "kwargs": {"obj_type": obj_type, "main_only": main_only},
                     },
                     close_btn,
                 ]
@@ -1578,6 +1704,84 @@ class SyntaxConfigMod(loader.Module):
             ],
         )
 
+    def _main_parameters(self) -> list[tuple[str, str]]:
+        params: list[tuple[str, str]] = []
+        for mod in self.allmodules.modules:
+            if not (
+                hasattr(mod, "config")
+                and mod.config
+                and callable(mod.strings)
+                and mod.__origin__.startswith("<core")
+            ):
+                continue
+
+            try:
+                mod_name = mod.strings("name")
+                for opt in mod.config.keys():
+                    if self._is_main_option(opt):
+                        params.append((mod_name, opt))
+            except Exception:
+                continue
+
+        def sort_key(item: tuple[str, str]) -> tuple[int, str, str]:
+            mod_name, opt = item
+            hint_index = next(
+                (
+                    index
+                    for index, hint in enumerate(MAIN_OPTIONS)
+                    if hint in opt.lower()
+                ),
+                len(MAIN_OPTIONS),
+            )
+            return (hint_index, mod_name.lower(), opt.lower())
+
+        return sorted(set(params), key=sort_key)
+
+    async def inline__main_language(
+        self,
+        call: InlineCall,
+        lang: str | None = None,
+    ):
+        if lang is not None:
+            lang = translations.normalize_language(lang)
+            self._db.set(translations.__name__, "lang", lang)
+            await self.allmodules.reload_translations()
+            await call.answer("✅")
+            await self.inline__global_config(call, obj_type=True, main_only=True)
+            return
+
+        await call.edit(
+            "🌐 <b>Language</b>",
+            reply_markup=list(
+                utils.chunks(
+                    [
+                        {
+                            "text": text,
+                            "callback": self.inline__main_language,
+                            "args": (code,),
+                        }
+                        for code, text in translations.SUPPORTED_LANGUAGES.items()
+                    ],
+                    2,
+                )
+            )
+            + [
+                [
+                    {
+                        "text": self.strings["back_btn"],
+                        "callback": self.inline__global_config,
+                        "style": "primary",
+                        "kwargs": {"obj_type": True, "main_only": True},
+                    },
+                    {
+                        "text": self.strings["close_btn"],
+                        "action": "close",
+                        "style": "danger",
+                    },
+                ]
+            ],
+        )
+
     async def inline__global_config(
         self,
         call: InlineCall,
@@ -1585,6 +1789,56 @@ class SyntaxConfigMod(loader.Module):
         obj_type: bool | str = False,
         main_only: bool = False,
     ):
+        if main_only:
+            params = self._main_parameters()
+
+            title = (
+                '<tg-emoji emoji-id=5883964170268840032>⚙️</tg-emoji> '
+                + self.strings["configure"]
+            )
+            text = title if params else "\n".join([title, "", self.strings["no_options"]])
+            kb = list(
+                utils.chunks(
+                    [
+                        {
+                            "text": f"{opt} · {mod_name}",
+                            "callback": self.inline__configure_option,
+                            "kwargs": {
+                                "obj_type": True,
+                                "main_only": True,
+                                "mod": mod_name,
+                                "config_opt": opt,
+                            },
+                        }
+                        for mod_name, opt in params
+                    ],
+                    2,
+                )
+            )
+            kb.append(
+                [
+                    {
+                        "text": "🌐 Language",
+                        "callback": self.inline__main_language,
+                    }
+                ]
+            )
+            kb.append(
+                [
+                    {
+                        "text": self.strings["back_btn"],
+                        "callback": self.inline__choose_category,
+                        "style": "primary",
+                    },
+                    {
+                        "text": self.strings["close_btn"],
+                        "action": "close",
+                        "style": "danger",
+                    },
+                ]
+            )
+            return await call.edit(text, reply_markup=kb)
+
         if isinstance(obj_type, bool):
             to_config = [
                 mod.strings("name")
@@ -1594,24 +1848,6 @@ class SyntaxConfigMod(loader.Module):
                 and (mod.__origin__.startswith("<core") or not obj_type)
                 and (not mod.__origin__.startswith("<core") or obj_type)
             ]
-            if main_only:
-                to_config = [
-                    name
-                    for name in to_config
-                    if any(
-                        hint in opt.lower()
-                        for opt in self.lookup(name).config.keys()
-                        for hint in (
-                            "rich_mode",
-                            "banner_url",
-                            "custom_message",
-                            "ping_emoji",
-                            "media_quote",
-                            "prefix",
-                            "cfg_emoji",
-                        )
-                    )
-                ]
         else:
             to_config = [
                 lib.name for lib in self.allmodules.libraries if hasattr(lib, "config")
@@ -1629,7 +1865,7 @@ class SyntaxConfigMod(loader.Module):
                     "text": btn,
                     "callback": self.inline__configure,
                     "args": (btn,),
-                    "kwargs": {"obj_type": obj_type},
+                    "kwargs": {"obj_type": obj_type, "main_only": main_only},
                 }
                 for btn in mod_row
             ]
@@ -1664,10 +1900,6 @@ class SyntaxConfigMod(loader.Module):
         title = self.strings[
             "configure" if isinstance(obj_type, bool) else "configure_lib"
         ]
-        if main_only:
-            title = (
-                '<tg-emoji emoji-id=5883964170268840032>⚙️</tg-emoji> ' + title
-            )
         await call.edit(
             title,
             reply_markup=kb,

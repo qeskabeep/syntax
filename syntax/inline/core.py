@@ -292,6 +292,7 @@ class InlineManager(
             ),
             self._client.api_id,
             self._client.api_hash,
+            proxy=self._client._proxy,
             receive_updates=True,
         )
 
