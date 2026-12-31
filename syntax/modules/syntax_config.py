@@ -76,6 +76,24 @@ class SyntaxConfigMod(loader.Module):
                 validator=loader.validators.String(),
             ),
         )
+        self._danger_clicks: dict[str, int] = {}
+
+    def _is_dangerous_option(self, mod: str, option: str) -> bool:
+        name = option.lower()
+        return any(
+            hint in name
+            for hint in (
+                "protect",
+                "security",
+                "sudo",
+                "root",
+                "clear",
+                "disable",
+                "manual_security",
+                "always_allow",
+                "force_me",
+            )
+        )
 
     @staticmethod
     def prep_value(value: typing.Any) -> typing.Any:
@@ -301,6 +319,18 @@ class SyntaxConfigMod(loader.Module):
         value: bool,
         obj_type: bool | str = False,
     ):
+        if self._is_dangerous_option(mod, option):
+            key = f"{mod}:{option}:{value}"
+            count = self._danger_clicks.get(key, 0) + 1
+            if count < 5:
+                self._danger_clicks[key] = count
+                await call.answer(
+                    f"Опасный параметр: нажмите ещё {5 - count} раз",
+                    show_alert=True,
+                )
+                return
+            self._danger_clicks.pop(key, None)
+
         try:
             self.lookup(mod).config[option] = value
         except loader.validators.ValidationError as e:
@@ -1431,6 +1461,13 @@ class SyntaxConfigMod(loader.Module):
                         "callback": self.inline__global_config,
                     },
                 ],
+                [
+                    {
+                        "text": self.strings["main"],
+                        "callback": self.inline__global_config,
+                        "kwargs": {"obj_type": True, "main_only": True},
+                    },
+                ],
                 *(
                     [
                         [
@@ -1546,6 +1583,7 @@ class SyntaxConfigMod(loader.Module):
         call: InlineCall,
         page: int = 0,
         obj_type: bool | str = False,
+        main_only: bool = False,
     ):
         if isinstance(obj_type, bool):
             to_config = [
@@ -1556,6 +1594,24 @@ class SyntaxConfigMod(loader.Module):
                 and (mod.__origin__.startswith("<core") or not obj_type)
                 and (not mod.__origin__.startswith("<core") or obj_type)
             ]
+            if main_only:
+                to_config = [
+                    name
+                    for name in to_config
+                    if any(
+                        hint in opt.lower()
+                        for opt in self.lookup(name).config.keys()
+                        for hint in (
+                            "rich_mode",
+                            "banner_url",
+                            "custom_message",
+                            "ping_emoji",
+                            "media_quote",
+                            "prefix",
+                            "cfg_emoji",
+                        )
+                    )
+                ]
         else:
             to_config = [
                 lib.name for lib in self.allmodules.libraries if hasattr(lib, "config")
@@ -1582,7 +1638,9 @@ class SyntaxConfigMod(loader.Module):
         if len(to_config) > NUM_ROWS * ROW_SIZE:
             kb += self.inline.build_pagination(
                 callback=functools.partial(
-                    self.inline__global_config, obj_type=obj_type
+                    self.inline__global_config,
+                    obj_type=obj_type,
+                    main_only=main_only,
                 ),
                 total_pages=ceil(len(to_config) / (NUM_ROWS * ROW_SIZE)),
                 current_page=page + 1,
@@ -1603,10 +1661,15 @@ class SyntaxConfigMod(loader.Module):
             ]
         ]
 
+        title = self.strings[
+            "configure" if isinstance(obj_type, bool) else "configure_lib"
+        ]
+        if main_only:
+            title = (
+                '<tg-emoji emoji-id=5883964170268840032>⚙️</tg-emoji> ' + title
+            )
         await call.edit(
-            self.strings[
-                "configure" if isinstance(obj_type, bool) else "configure_lib"
-            ],
+            title,
             reply_markup=kb,
         )
 

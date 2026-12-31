@@ -416,6 +416,7 @@ syntax_config:
   hide_value: "🔒 Hide vawue"
   builtin: "🛰 Buiwt-in"
   external: "🛸 Extewnaw"
+  main: "⚙️ Main"
   libraries: "📦 Wibwawies"
   _cmd_doc_config: "[moduwe] [categowy] [option] [vawue] - configuwe moduwes. Nyo awgs opens da menyu, a moduwe ow option opens its settings, a vawue saves it wight away. Wepwying with \".config moduwe [categowy] option\" stowes da wepwied message text. Sevewaw changes at once: .config moduwe o1 v1 && o2 v2"
   _cls_doc: "Intewactive configuwatow fow Syntax Usewbot"

@@ -424,6 +424,7 @@ syntax_config:
   hide_value: "🔒 Hide value"
   builtin: "🛰 Built-in"
   external: "🛸 External"
+  main: "⚙️ Main"
   libraries: "📦 Libraries"
   no_options: "<i>No options</i>"
   value_truncated: "\n... <i>value truncated (too long for inline)</i>"

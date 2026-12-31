@@ -417,6 +417,7 @@ syntax_config:
   hide_value: "🔒 chmod 000 value"
   builtin: "🛰 Built-in"
   external: "🛸 External"
+  main: "⚙️ Main"
   libraries: "📦 Libs"
   _cmd_doc_config: "[module] [category] [option] [value] - Open Configurator. No args - menu, mod/option - its settings, value - save now. Reply with \".config module [category] option\" saves replied text. Batch: .config module o1 v1 && o2 v2"
   _cls_doc: "Interactive Configurator"

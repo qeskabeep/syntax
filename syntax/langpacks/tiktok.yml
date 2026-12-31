@@ -419,6 +419,7 @@ syntax_config:
   hide_value: "🔒 Спрятать"
   builtin: "🛰 Встроенные"
   external: "🛸 Внешние"
+  main: "⚙️ Main"
   libraries: "📦 Либы"
   _cmd_doc_config: "[модуль] [категория] [параметр] [значение] - Настроить модули"
 

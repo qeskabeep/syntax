@@ -419,6 +419,7 @@ syntax_config:
   hide_value: "🔒 Wert ausblenden"
   builtin: "🛰 Eingebaut"
   external: "🛸 Extern"
+  main: "⚙️ Main"
   libraries: "📦 Bibliotheken"
   _cmd_doc_config: "[Modul] [Kategorie] [Option] [Wert] - Module konfigurieren. Ohne Argumente wird das Menü geöffnet, mit einem Modul oder einer Option werden die zugehörigen Einstellungen geöffnet, mit einem Wert wird dieser sofort gespeichert. Als Antwort auf eine Nachricht speichert „.config Modul [Kategorie] Option“ den Text dieser Nachricht in der Option. Mehrere Änderungen auf einmal: .config Modul o1 w1 && o2 w2"
 

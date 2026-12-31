@@ -417,6 +417,7 @@ syntax_config:
   hide_value: "🔒 H1d3 v4lu3"
   builtin: "🛰 Bu1l7-1n"
   external: "🛸 3x73rn4l"
+  main: "⚙️ Main"
   libraries: "📦 L1b5"
   _cmd_doc_config: "[m0dul3] [c473g0ry] [0p710n] [v4lu3] - C0nf1gur3 m0dul35. N0 4rg5 0p3n5 7h3 m3nu, 4 m0dul3 0r 0p710n 0p3n5 175 s3771ng5, 4 v4lu3 s4v35 17 r1gh7 4w4y. R3ply1ng w17h \".config module [category] option\" s70r35 7h3 r3pl13d m5g 73x7. S3v3r4l ch4ng35 47 0nc3: .config module o1 v1 && o2 v2"
   _cls_doc: "1n73r4c71v3 c0nf1gur470r 4 H3r0ku Us3rb07"

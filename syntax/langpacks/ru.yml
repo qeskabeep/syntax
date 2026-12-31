@@ -424,6 +424,7 @@ syntax_config:
   hide_value: "🔒 Скрыть значение"
   builtin: "🛰 Встроенные"
   external: "🛸 Внешние"
+  main: "⚙️ Основные"
   libraries: "📦 Библиотеки"
   no_options: "<i>Нет параметров</i>"
   value_truncated: "\n... <i>значение обрезано (слишком длинное для inline)</i>"
