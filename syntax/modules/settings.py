@@ -140,7 +140,7 @@ class CoreMod(loader.Module):
         branch_text = ""
         if version.branch in ("master", "main"):
             branch_text = ""
-        elif version.branch == "beta" or self.tg_id in [
+        elif self.tg_id in [
             1714120111,
             1226061708,
             5717135725,

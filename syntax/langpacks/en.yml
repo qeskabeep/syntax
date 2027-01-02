@@ -333,7 +333,7 @@ settings:
   no_command: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>Command</b> <code>{}</code> <b>not found (specify it without prefix)</b>"
   alias_exists: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>Alias</b> <code>{alias}</code> <b>is already taken by command</b> <code>{command}</code><b>. Remove it with</b> <code>delalias {alias}</code>"
   alias_args: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>Specify an alias and a command:</b> <code>{prefix}addalias h help</code>"
-  unstable: "\n\n<tg-emoji emoji-id=5355133243773435190>❕</tg-emoji> <b>You are using an unstable branch</b> <code>{}</code><b>!</b>"
+  unstable: "\n\n<tg-emoji emoji-id=5028346254715783283>⚠️</tg-emoji> <b>You are using an unstable branch</b> <code>{}</code><b>!</b> Bugs and breakage are possible. The stable branch is <code>main</code>."
   delalias_args: "<tg-emoji emoji-id=5008047075338750224>✖️</tg-emoji> <b>Specify an alias:</b> <code>{prefix}delalias &lt;alias&gt;[, alias...]</code> <b>or</b> <code>{prefix}delalias -c</code> <b>to remove all</b>"
   alias_removed: "<tg-emoji emoji-id=5197474765387864959>👍</tg-emoji> <b>Alias</b> <code>{}</code> <b>removed</b>."
   aliases_removed: "<tg-emoji emoji-id=5197474765387864959>👍</tg-emoji> <b>Aliases removed: {count}</b>\n<blockquote expandable>{aliases}</blockquote>"
