@@ -464,100 +464,85 @@ class GitHubMod(loader.Module):
                 return response.text
         return None
 
-    def _shot_markup(self, url: str, caption: str, owner: str | None, repo: str | None):
-        url_html = utils.escape_html(url)
+    def _shot_markup(self, page_url: str, caption: str, readme_url: str):
         buttons = [
             [
                 {
                     "text": self.strings["btn_shot"],
                     "callback": self.inline__gh_shot,
-                    "args": (url, caption, 800),
+                    "args": (page_url, caption, 800, page_url, readme_url or ""),
                 },
                 {
                     "text": self.strings["btn_fullshot"],
                     "callback": self.inline__gh_shot,
-                    "args": (url, caption, 2000),
+                    "args": (page_url, caption, 2000, page_url, readme_url or ""),
                 },
             ]
         ]
-        if owner and repo:
+        if readme_url:
             buttons.append(
                 [
                     {
                         "text": self.strings["btn_readme"],
-                        "callback": self.inline__gh_readme,
-                        "args": (owner, repo, caption, url_html),
+                        "callback": self.inline__gh_shot,
+                        "args": (readme_url, caption, 2000, page_url, readme_url or ""),
                     }
                 ]
             )
         return buttons
 
-    async def inline__gh_shot(self, call, url: str, caption: str, height: int):
+    async def inline__gh_shot(
+        self,
+        call,
+        target_url: str,
+        caption: str,
+        height: int,
+        page_url: str,
+        readme_url: str = "",
+    ):
         await call.answer("Taking a screenshot…")
-        target = self.tg_id
+        markup = self._shot_markup(page_url, caption, readme_url)
         out_path = os.path.join(
             tempfile.gettempdir(), f"syntax_gh_{utils.rand(10)}.png"
         )
         try:
             if not _find_browser():
-                await self.inline.bot.send_message(
-                    target,
-                    self.strings["preparing_browser"],
-                    parse_mode="html",
-                )
+                with contextlib.suppress(Exception):
+                    await call.edit(
+                        self.strings["preparing_browser"], reply_markup=markup
+                    )
 
-            ok = await utils.run_sync(_screenshot, url, out_path, 1280, int(height))
+            ok = await utils.run_sync(_screenshot, target_url, out_path, 1280, int(height))
             if not ok:
-                await self.inline.bot.send_message(
-                    target,
-                    self.strings["shot_failed"],
-                    parse_mode="html",
-                )
+                with contextlib.suppress(Exception):
+                    await call.edit(self.strings["shot_failed"], reply_markup=markup)
                 return
 
             with open(out_path, "rb") as f:
                 photo = io.BytesIO(f.read())
             photo.name = "screenshot.png"
 
-            await self.inline.bot.send_photo(
-                target,
-                photo,
-                caption=caption,
-                parse_mode="html",
-            )
-        except Exception:
-            logger.exception("GitHub screenshot send failed")
-            with contextlib.suppress(Exception):
-                await self.inline.bot.send_message(
-                    target,
-                    self.strings["shot_failed"],
+            edited = False
+            try:
+                edited = await call.edit(caption, photo=photo, reply_markup=markup)
+            except Exception:
+                logger.exception("GitHub inline photo edit failed")
+
+            if not edited:
+                photo.seek(0)
+                await self.inline.bot.send_photo(
+                    self.tg_id,
+                    photo,
+                    caption=caption,
                     parse_mode="html",
                 )
+        except Exception:
+            logger.exception("GitHub screenshot failed")
+            with contextlib.suppress(Exception):
+                await call.edit(self.strings["shot_failed"], reply_markup=markup)
         finally:
             with contextlib.suppress(OSError):
                 os.remove(out_path)
-
-    async def inline__gh_readme(self, call, owner: str, repo: str, caption: str, url_html: str):
-        await call.answer("Loading README…")
-        md = await self._fetch_readme(owner, repo)
-        if not md:
-            await call.answer(self.strings["no_readme"], show_alert=True)
-            return
-
-        if len(md) > 3100:
-            md = md[:3100].rstrip() + "\n\n…"
-        body = _markdown_to_html(md)
-        text = self.strings["readme_header"].format(caption, body)
-        text += f'\n\n🔗 <a href="{url_html}">Open on GitHub</a>'
-        if len(text) > 4000:
-            text = text[:3900] + "…"
-
-        await self.inline.bot.send_message(
-            self.tg_id,
-            text,
-            parse_mode="html",
-            link_preview=False,
-        )
 
     async def _get_user(self, username: str):
         data, error, limited = await self._api(f"/users/{username}")
@@ -626,7 +611,11 @@ class GitHubMod(loader.Module):
             )
             return
 
-        readme = await self._fetch_readme(username, username)
+        readme_url = (
+            f"https://github.com/{username}"
+            if await self._fetch_readme(username, username)
+            else ""
+        )
         esc = utils.escape_html
         caption = f"<b>{esc(data.get('name') or username)}</b> (@{esc(data.get('login') or username)})"
         if bio := data.get("bio"):
@@ -641,8 +630,7 @@ class GitHubMod(loader.Module):
             reply_markup=self._shot_markup(
                 data.get("html_url") or f"https://github.com/{username}",
                 caption,
-                username if readme else None,
-                username if readme else None,
+                readme_url,
             ),
         )
 
@@ -678,7 +666,11 @@ class GitHubMod(loader.Module):
             )
             return
 
-        readme = await self._fetch_readme(owner, name)
+        readme_url = (
+            f"https://github.com/{owner}/{name}/blob/HEAD/README.md"
+            if await self._fetch_readme(owner, name)
+            else ""
+        )
         esc = utils.escape_html
         full_name = data.get("full_name") or repo
         caption = f"<b>{esc(full_name)}</b>"
@@ -696,7 +688,6 @@ class GitHubMod(loader.Module):
             reply_markup=self._shot_markup(
                 data.get("html_url") or f"https://github.com/{owner}/{name}",
                 caption,
-                owner if readme else None,
-                name if readme else None,
+                readme_url,
             ),
         )
