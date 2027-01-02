@@ -78,9 +78,7 @@ class Quickstart(loader.Module):
 
             if not forum_entity:
                 try:
-                    if not (
-                        hasattr(content_channel, "forum") or not content_channel.forum
-                    ):
+                    if not getattr(content_channel, "forum", False):
                         from herokutl.tl.functions.channels import ToggleForumRequest
 
                         try:

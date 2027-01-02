@@ -283,7 +283,7 @@ class LoaderMod(loader.Module):
                 message,
                 [
                     self.strings["avail_header"]
-                    + f"\n☁️ {repo.strip('/')}\n\n"
+                    + f"\n{utils.get_brand_emoji('cloud')} {repo.strip('/')}\n\n"
                     + (
                         "\n".join(
                             [
@@ -1853,7 +1853,7 @@ class LoaderMod(loader.Module):
 
         msg = (
             self.strings["unloaded"].format(
-                "<tg-emoji emoji-id=5784993237412351403>✅</tg-emoji>",
+                utils.get_brand_emoji("check"),
                 ", ".join(
                     [(mod[:-3] if mod.endswith("Mod") else mod) for mod in worked]
                 ),

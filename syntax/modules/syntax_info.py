@@ -105,6 +105,9 @@ class SyntaxInfoMod(loader.Module):
             return ""
 
     def _get_os_name(self):
+        if lib_platform.system() == "Windows":
+            return f"{lib_platform.system()} {lib_platform.release()}"
+
         try:
             with open("/etc/os-release") as f:
                 for line in f:

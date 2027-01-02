@@ -453,11 +453,11 @@ class Form(InlineUnit):
                                     )
                                 ),
                                 text=(
-                                    "🔄 <b>Transferring value to"
+                                    f"{utils.get_brand_emoji('update')} <b>Transferring value to"
                                     " userbot...</b>\n<i>This message will be"
                                     " deleted automatically</i>"
                                     if inline_query.from_user.id == self._me
-                                    else "🔄 <b>Transferring value to userbot...</b>"
+                                    else f"{utils.get_brand_emoji('update')} <b>Transferring value to userbot...</b>"
                                 ),
                                 parse_mode="HTML",
                                 link_preview=False,

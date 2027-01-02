@@ -1528,7 +1528,7 @@ class SyntaxSecurityMod(loader.Module):
                 ]
                 + [
                     _li(
-                        "<tg-emoji emoji-id=5870704313440932932>🔒</tg-emoji>",
+                        utils.get_brand_emoji("lock"),
                         "",
                         group.name,
                         rule,

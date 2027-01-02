@@ -138,7 +138,7 @@ class CoreMod(loader.Module):
     async def syntaxcmd(self, message: Message):
 
         branch_text = ""
-        if version.branch == "master":
+        if version.branch in ("master", "main"):
             branch_text = ""
         elif version.branch == "beta" or self.tg_id in [
             1714120111,

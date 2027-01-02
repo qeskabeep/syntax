@@ -190,4 +190,9 @@ git.zip
 !assets/syntax.png
 !assets/emoji/
 !assets/emoji/*.webp
-!assets/emoji/*.png
+
+# Local generators and raw assets (not for GitHub)
+tools/make_emoji.py
+tools/make_brand_media.py
+assets/emoji/preview.png
+bg.jpg

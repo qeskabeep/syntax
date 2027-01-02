@@ -1117,7 +1117,7 @@ class Syntax:
                     utils.get_banner("syntax_started.jpg"),
                     caption=(
                         "{} <b>{} started!</b>\n\n<tg-emoji emoji-id=5008555535042086914>⚙️</tg-emoji> <b>GitHub commit SHA: <a"
-                        ' href="https://github.com/qeskabeep/syntax/commit/{}">{}</a></b>\n<tg-emoji emoji-id=5873225338984599714>🔎</tg-emoji>'
+                        ' href="https://github.com/qeskabeep/syntax/commit/{}">{}</a></b>\n<tg-emoji emoji-id=5028392769211599082>🔍</tg-emoji>'
                         " <b>Update status: {}</b>\n<tg-emoji emoji-id=5870903672937911120>🕶</tg-emoji> <b>Prefix:</b> <code>{}</code>"
                     ).format(
                         (

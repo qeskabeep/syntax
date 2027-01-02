@@ -363,7 +363,7 @@ class SyntaxConfigMod(loader.Module):
             if count < 5:
                 self._danger_clicks[key] = count
                 await call.answer(
-                    f"Опасный параметр: нажмите ещё {5 - count} раз",
+                    self.strings["danger_confirm"].format(5 - count),
                     show_alert=True,
                 )
                 return
@@ -1153,6 +1153,7 @@ class SyntaxConfigMod(loader.Module):
                 config_opt=config_opt,
                 force_hidden=force_hidden,
                 obj_type=obj_type,
+                main_only=main_only,
             ),
         )
 
@@ -1293,6 +1294,7 @@ class SyntaxConfigMod(loader.Module):
                                 "callback": self.inline__configure_option,
                                 "kwargs": {
                                     "obj_type": obj_type,
+                                    "main_only": main_only,
                                     "mod": mod,
                                     "config_opt": opt,
                                 },
@@ -1337,6 +1339,7 @@ class SyntaxConfigMod(loader.Module):
                     mod=mod,
                     obj_type=obj_type,
                     folder=folder,
+                    main_only=main_only,
                 ),
             )
 
@@ -1350,6 +1353,7 @@ class SyntaxConfigMod(loader.Module):
                                 "callback": self.inline__configure_option,
                                 "kwargs": {
                                     "obj_type": obj_type,
+                                    "main_only": main_only,
                                     "mod": mod,
                                     "config_opt": opt,
                                 },
@@ -1751,7 +1755,7 @@ class SyntaxConfigMod(loader.Module):
             return
 
         await call.edit(
-            "🌐 <b>Language</b>",
+            self.strings["main_language_title"],
             reply_markup=list(
                 utils.chunks(
                     [
@@ -1793,7 +1797,7 @@ class SyntaxConfigMod(loader.Module):
             params = self._main_parameters()
 
             title = (
-                '<tg-emoji emoji-id=5883964170268840032>⚙️</tg-emoji> '
+                '<tg-emoji emoji-id=5008555535042086914>⚙️</tg-emoji> '
                 + self.strings["configure"]
             )
             text = title if params else "\n".join([title, "", self.strings["no_options"]])
@@ -1818,7 +1822,7 @@ class SyntaxConfigMod(loader.Module):
             kb.append(
                 [
                     {
-                        "text": "🌐 Language",
+                        "text": self.strings["main_language"],
                         "callback": self.inline__main_language,
                     }
                 ]
