@@ -5,12 +5,16 @@
 # 🔑 https://www.gnu.org/licenses/agpl-3.0.html
 
 import contextlib
+import glob
+import io
 import logging
 import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
+import time
 
 import requests
 from herokutl.tl.custom import Message
@@ -38,12 +42,20 @@ BROWSER_CANDIDATES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
     "/usr/bin/microsoft-edge",
+    "/usr/bin/microsoft-edge-stable",
     "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
     "/usr/bin/chromium",
     "/usr/bin/chromium-browser",
+    "/snap/bin/chromium",
+    "/usr/lib/chromium/chromium",
+    "/opt/google/chrome/chrome",
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
 ]
+
+_BROWSER_SETUP_STATE = {"tried": False, "failed_at": 0.0}
+_BROWSER_SETUP_RETRY = 1800
 
 
 def _request(url: str, token: str = "") -> requests.Response:
@@ -86,51 +98,157 @@ def _find_browser():
     for path in BROWSER_CANDIDATES:
         if os.path.isfile(path):
             return path
-    for name in ("msedge", "microsoft-edge", "google-chrome", "chromium", "chrome"):
+    for name in (
+        "msedge",
+        "microsoft-edge",
+        "google-chrome",
+        "chromium",
+        "chromium-browser",
+        "chrome",
+    ):
         found = shutil.which(name)
         if found:
             return found
+
+    patterns = [
+        os.path.expanduser("~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome"),
+        os.path.expanduser(
+            "~/.cache/ms-playwright/chromium-*/chrome-linux*/headless_shell"
+        ),
+        os.path.expanduser(
+            "~/Library/Caches/ms-playwright/chromium-*/chrome-mac*/Chromium.app/Contents/MacOS/Chromium"
+        ),
+        os.path.join(
+            os.environ.get("LOCALAPPDATA", ""),
+            "ms-playwright",
+            "chromium-*",
+            "chrome-win",
+            "chrome.exe",
+        ),
+    ]
+    for pattern in patterns:
+        matches = sorted(glob.glob(pattern), reverse=True)
+        for match in matches:
+            if os.path.isfile(match):
+                return match
     return None
 
 
-def _screenshot(url: str, out_path: str, width: int = 1280, height: int = 800) -> bool:
-    browser = _find_browser()
-    if not browser:
-        logger.warning("GitHub screenshot: no browser found")
-        return False
-
-    profile_dir = tempfile.mkdtemp(prefix="syntax_gh_browser_")
+def _install_playwright_browser() -> bool:
+    logger.info("GitHub screenshot: installing Playwright Chromium")
     try:
+        import playwright  # noqa: F401
+    except ImportError:
+        logger.info("Installing playwright package…")
         result = subprocess.run(
             [
-                browser,
-                "--headless=new",
-                "--disable-gpu",
-                "--hide-scrollbars",
-                "--no-first-run",
-                "--disable-extensions",
-                "--disable-background-networking",
-                f"--user-data-dir={profile_dir}",
-                f"--window-size={width},{height}",
-                f"--screenshot={out_path}",
-                url,
+                sys.executable,
+                "-m",
+                "pip",
+                "install",
+                "--quiet",
+                "--disable-pip-version-check",
+                "playwright",
             ],
-            timeout=60,
+            timeout=600,
             capture_output=True,
             check=False,
         )
         if result.returncode != 0:
             logger.warning(
-                "GitHub screenshot failed (%s): %s",
-                result.returncode,
+                "Playwright pip install failed: %s",
                 (result.stderr or b"")[-300:],
             )
-    except Exception:
-        logger.exception("GitHub screenshot failed")
-    finally:
-        shutil.rmtree(profile_dir, ignore_errors=True)
+            return False
 
-    return os.path.isfile(out_path) and os.path.getsize(out_path) > 0
+    logger.info("Downloading Chromium for Playwright…")
+    result = subprocess.run(
+        [sys.executable, "-m", "playwright", "install", "chromium"],
+        timeout=900,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        logger.warning(
+            "Playwright chromium install failed: %s",
+            (result.stderr or b"")[-500:],
+        )
+        return False
+
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "playwright", "install-deps", "chromium"],
+            timeout=300,
+            capture_output=True,
+            check=False,
+        )
+    except Exception:
+        pass
+
+    return _find_browser() is not None
+
+
+def _ensure_browser():
+    browser = _find_browser()
+    if browser:
+        return browser
+
+    state = _BROWSER_SETUP_STATE
+    if state["failed_at"] and time.time() - state["failed_at"] < _BROWSER_SETUP_RETRY:
+        return None
+
+    state["tried"] = True
+    if _install_playwright_browser():
+        state["failed_at"] = 0.0
+        return _find_browser()
+
+    state["failed_at"] = time.time()
+    return None
+
+
+def _screenshot(url: str, out_path: str, width: int = 1280, height: int = 800) -> bool:
+    browser = _ensure_browser()
+    if not browser:
+        logger.warning("GitHub screenshot: no browser found")
+        return False
+
+    for headless_flag in ("--headless=new", "--headless"):
+        profile_dir = tempfile.mkdtemp(prefix="syntax_gh_browser_")
+        try:
+            result = subprocess.run(
+                [
+                    browser,
+                    headless_flag,
+                    "--disable-gpu",
+                    "--no-sandbox",
+                    "--hide-scrollbars",
+                    "--no-first-run",
+                    "--disable-extensions",
+                    "--disable-background-networking",
+                    f"--user-data-dir={profile_dir}",
+                    f"--window-size={width},{height}",
+                    f"--screenshot={out_path}",
+                    url,
+                ],
+                timeout=90,
+                capture_output=True,
+                check=False,
+            )
+            if result.returncode != 0:
+                logger.warning(
+                    "GitHub screenshot failed (%s): %s",
+                    result.returncode,
+                    (result.stderr or b"")[-300:],
+                )
+        except Exception:
+            logger.exception("GitHub screenshot failed")
+        finally:
+            shutil.rmtree(profile_dir, ignore_errors=True)
+
+        if os.path.isfile(out_path) and os.path.getsize(out_path) > 0:
+            return True
+
+    return False
 
 
 def _markdown_to_html(md: str) -> str:
@@ -279,6 +397,7 @@ class GitHubMod(loader.Module):
         "btn_readme": "📄 README",
         "shot_failed": "<tg-emoji emoji-id=5028306131131303939>❌</tg-emoji> Could not take a screenshot.",
         "no_browser": "<tg-emoji emoji-id=5028306131131303939>❌</tg-emoji> No browser found on the server to take a screenshot.",
+        "preparing_browser": "<tg-emoji emoji-id=5028483917007554169>🔄</tg-emoji> Preparing browser for screenshots, this takes a couple of minutes…",
         "no_readme": "<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> This page has no README.md.",
         "readme_header": "<b>{}</b> — README\n\n{}",
         "_cfg_doc_token": "GitHub token (optional). Raises API rate limit from 60 to 5000 requests per hour",
@@ -374,43 +493,46 @@ class GitHubMod(loader.Module):
         return buttons
 
     async def inline__gh_shot(self, call, url: str, caption: str, height: int):
-        if not _find_browser():
-            await call.answer(self.strings["no_browser"], show_alert=True)
-            return
-
         await call.answer("Taking a screenshot…")
+        target = self.tg_id
         out_path = os.path.join(
             tempfile.gettempdir(), f"syntax_gh_{utils.rand(10)}.png"
         )
         try:
+            if not _find_browser():
+                await self.inline.bot.send_message(
+                    target,
+                    self.strings["preparing_browser"],
+                    parse_mode="html",
+                )
+
             ok = await utils.run_sync(_screenshot, url, out_path, 1280, int(height))
             if not ok:
-                await self._client.send_message(
-                    call.chat_id,
+                await self.inline.bot.send_message(
+                    target,
                     self.strings["shot_failed"],
-                    reply_to=call.message_id,
                     parse_mode="html",
                 )
                 return
 
             with open(out_path, "rb") as f:
-                photo = f.read()
+                photo = io.BytesIO(f.read())
+            photo.name = "screenshot.png"
 
-            await self._client.send_file(
-                call.chat_id,
+            await self.inline.bot.send_photo(
+                target,
                 photo,
                 caption=caption,
-                reply_to=call.message_id,
                 parse_mode="html",
             )
         except Exception:
             logger.exception("GitHub screenshot send failed")
-            await self._client.send_message(
-                call.chat_id,
-                self.strings["shot_failed"],
-                reply_to=call.message_id,
-                parse_mode="html",
-            )
+            with contextlib.suppress(Exception):
+                await self.inline.bot.send_message(
+                    target,
+                    self.strings["shot_failed"],
+                    parse_mode="html",
+                )
         finally:
             with contextlib.suppress(OSError):
                 os.remove(out_path)
@@ -422,16 +544,17 @@ class GitHubMod(loader.Module):
             await call.answer(self.strings["no_readme"], show_alert=True)
             return
 
-        if len(md) > 3200:
-            md = md[:3200].rstrip() + "\n\n…"
+        if len(md) > 3100:
+            md = md[:3100].rstrip() + "\n\n…"
         body = _markdown_to_html(md)
         text = self.strings["readme_header"].format(caption, body)
         text += f'\n\n🔗 <a href="{url_html}">Open on GitHub</a>'
+        if len(text) > 4000:
+            text = text[:3900] + "…"
 
-        await self._client.send_message(
-            call.chat_id,
+        await self.inline.bot.send_message(
+            self.tg_id,
             text,
-            reply_to=call.message_id,
             parse_mode="html",
             link_preview=False,
         )
