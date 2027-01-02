@@ -4,8 +4,13 @@
 # You can redistribute it and/or modify it under the terms of the GNU AGPLv3
 # 🔑 https://www.gnu.org/licenses/agpl-3.0.html
 
+import contextlib
 import logging
+import os
 import re
+import shutil
+import subprocess
+import tempfile
 
 import requests
 from herokutl.tl.custom import Message
@@ -23,6 +28,22 @@ WEB_HEADERS = {
     "Accept": "text/html,application/xhtml+xml",
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
 }
+RAW_HEADERS = {
+    "User-Agent": "Syntax-Userbot",
+}
+
+BROWSER_CANDIDATES = [
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    "/usr/bin/microsoft-edge",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+]
 
 
 def _request(url: str, token: str = "") -> requests.Response:
@@ -34,6 +55,10 @@ def _request(url: str, token: str = "") -> requests.Response:
 
 def _web_request(url: str) -> requests.Response:
     return requests.get(url, headers=WEB_HEADERS, timeout=10)
+
+
+def _raw_request(url: str) -> requests.Response:
+    return requests.get(url, headers=RAW_HEADERS, timeout=10)
 
 
 def _strip_tags(value: str) -> str:
@@ -55,6 +80,81 @@ def _count(value: str):
         return int(float(value) * mult)
     except ValueError:
         return None
+
+
+def _find_browser():
+    for path in BROWSER_CANDIDATES:
+        if os.path.isfile(path):
+            return path
+    for name in ("msedge", "microsoft-edge", "google-chrome", "chromium", "chrome"):
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
+
+
+def _screenshot(url: str, out_path: str, width: int = 1280, height: int = 800) -> bool:
+    browser = _find_browser()
+    if not browser:
+        logger.warning("GitHub screenshot: no browser found")
+        return False
+
+    profile_dir = tempfile.mkdtemp(prefix="syntax_gh_browser_")
+    try:
+        result = subprocess.run(
+            [
+                browser,
+                "--headless=new",
+                "--disable-gpu",
+                "--hide-scrollbars",
+                "--no-first-run",
+                "--disable-extensions",
+                "--disable-background-networking",
+                f"--user-data-dir={profile_dir}",
+                f"--window-size={width},{height}",
+                f"--screenshot={out_path}",
+                url,
+            ],
+            timeout=60,
+            capture_output=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            logger.warning(
+                "GitHub screenshot failed (%s): %s",
+                result.returncode,
+                (result.stderr or b"")[-300:],
+            )
+    except Exception:
+        logger.exception("GitHub screenshot failed")
+    finally:
+        shutil.rmtree(profile_dir, ignore_errors=True)
+
+    return os.path.isfile(out_path) and os.path.getsize(out_path) > 0
+
+
+def _markdown_to_html(md: str) -> str:
+    text = md.replace("\r\n", "\n")
+    blocks = []
+
+    def code_repl(match):
+        blocks.append(match.group(1))
+        return f"\x00BLOCK{len(blocks) - 1}\x00"
+
+    text = re.sub(r"```[^\n]*\n(.*?)```", code_repl, text, flags=re.S)
+    text = utils.escape_html(text)
+    text = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', text)
+    text = re.sub(r"(?m)^\s{0,3}#{1,6}\s+(.*)$", r"<b>\1</b>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+    text = re.sub(r"__(.+?)__", r"<b>\1</b>", text)
+    text = re.sub(r"`([^`\n]+)`", r"<code>\1</code>", text)
+    for index, block in enumerate(blocks):
+        text = text.replace(
+            f"\x00BLOCK{index}\x00",
+            f"<pre>{utils.escape_html(block)}</pre>",
+        )
+    return text
 
 
 def _parse_user_html(html: str, username: str):
@@ -172,6 +272,15 @@ class GitHubMod(loader.Module):
         "not_found_repo": "<tg-emoji emoji-id=5028306131131303939>❌</tg-emoji> Repository <b>{}</b> was not found on GitHub.",
         "bad_repo": "<tg-emoji emoji-id=5028306131131303939>❌</tg-emoji> Use <code>{prefix}ghrepo owner/repo</code>.",
         "bad_user": "<tg-emoji emoji-id=5028306131131303939>❌</tg-emoji> Not a valid GitHub username: <b>{}</b>.",
+        "menu_repo": "<b>{}</b>\n<i>{}</i>\n\nWhat to show?",
+        "menu_user": "<b>{}</b>\n<i>{}</i>\n\nWhat to show?",
+        "btn_shot": "🖼 Screenshot",
+        "btn_fullshot": "🌐 Full page screenshot",
+        "btn_readme": "📄 README",
+        "shot_failed": "<tg-emoji emoji-id=5028306131131303939>❌</tg-emoji> Could not take a screenshot.",
+        "no_browser": "<tg-emoji emoji-id=5028306131131303939>❌</tg-emoji> No browser found on the server to take a screenshot.",
+        "no_readme": "<tg-emoji emoji-id=5008285016526949037>❔</tg-emoji> This page has no README.md.",
+        "readme_header": "<b>{}</b> — README\n\n{}",
         "_cfg_doc_token": "GitHub token (optional). Raises API rate limit from 60 to 5000 requests per hour",
     }
 
@@ -222,6 +331,147 @@ class GitHubMod(loader.Module):
         except ValueError:
             return None, self.strings["network_error"], False
 
+    async def _fetch_readme(self, owner: str, repo: str):
+        """Fetches README.md text from raw.githubusercontent.com"""
+        for name in ("README.md", "readme.md", "Readme.md", "README.markdown"):
+            try:
+                response = await utils.run_sync(
+                    _raw_request,
+                    f"https://raw.githubusercontent.com/{owner}/{repo}/HEAD/{name}",
+                )
+            except requests.RequestException:
+                continue
+            if response.status_code == 200 and response.text.strip():
+                return response.text
+        return None
+
+    def _shot_markup(self, url: str, caption: str, owner: str | None, repo: str | None):
+        url_html = utils.escape_html(url)
+        buttons = [
+            [
+                {
+                    "text": self.strings["btn_shot"],
+                    "callback": self.inline__gh_shot,
+                    "args": (url, caption, 800),
+                },
+                {
+                    "text": self.strings["btn_fullshot"],
+                    "callback": self.inline__gh_shot,
+                    "args": (url, caption, 2000),
+                },
+            ]
+        ]
+        if owner and repo:
+            buttons.append(
+                [
+                    {
+                        "text": self.strings["btn_readme"],
+                        "callback": self.inline__gh_readme,
+                        "args": (owner, repo, caption, url_html),
+                    }
+                ]
+            )
+        return buttons
+
+    async def inline__gh_shot(self, call, url: str, caption: str, height: int):
+        if not _find_browser():
+            await call.answer(self.strings["no_browser"], show_alert=True)
+            return
+
+        await call.answer("Taking a screenshot…")
+        out_path = os.path.join(
+            tempfile.gettempdir(), f"syntax_gh_{utils.rand(10)}.png"
+        )
+        try:
+            ok = await utils.run_sync(_screenshot, url, out_path, 1280, int(height))
+            if not ok:
+                await self._client.send_message(
+                    call.chat_id,
+                    self.strings["shot_failed"],
+                    reply_to=call.message_id,
+                    parse_mode="html",
+                )
+                return
+
+            with open(out_path, "rb") as f:
+                photo = f.read()
+
+            await self._client.send_file(
+                call.chat_id,
+                photo,
+                caption=caption,
+                reply_to=call.message_id,
+                parse_mode="html",
+            )
+        except Exception:
+            logger.exception("GitHub screenshot send failed")
+            await self._client.send_message(
+                call.chat_id,
+                self.strings["shot_failed"],
+                reply_to=call.message_id,
+                parse_mode="html",
+            )
+        finally:
+            with contextlib.suppress(OSError):
+                os.remove(out_path)
+
+    async def inline__gh_readme(self, call, owner: str, repo: str, caption: str, url_html: str):
+        await call.answer("Loading README…")
+        md = await self._fetch_readme(owner, repo)
+        if not md:
+            await call.answer(self.strings["no_readme"], show_alert=True)
+            return
+
+        if len(md) > 3200:
+            md = md[:3200].rstrip() + "\n\n…"
+        body = _markdown_to_html(md)
+        text = self.strings["readme_header"].format(caption, body)
+        text += f'\n\n🔗 <a href="{url_html}">Open on GitHub</a>'
+
+        await self._client.send_message(
+            call.chat_id,
+            text,
+            reply_to=call.message_id,
+            parse_mode="html",
+            link_preview=False,
+        )
+
+    async def _get_user(self, username: str):
+        data, error, limited = await self._api(f"/users/{username}")
+        if limited:
+            try:
+                response = await utils.run_sync(
+                    _web_request, f"https://github.com/{username}"
+                )
+                if response.status_code == 404:
+                    data = None
+                elif response.status_code == 200:
+                    data = _parse_user_html(response.text, username)
+                else:
+                    data = None
+                    error = self.strings["network_error"]
+            except requests.RequestException:
+                error = self.strings["rate_limit"]
+        return data, error
+
+    async def _get_repo(self, owner: str, repo: str):
+        data, error, limited = await self._api(f"/repos/{owner}/{repo}")
+        if limited:
+            try:
+                response = await utils.run_sync(
+                    _web_request, f"https://github.com/{owner}/{repo}"
+                )
+                if response.status_code == 404:
+                    data = None
+                elif response.status_code == 200:
+                    data = _parse_repo_html(response.text, owner, repo)
+                else:
+                    data = None
+                    error = self.strings["network_error"]
+            except requests.RequestException:
+                error = self.strings["rate_limit"]
+        return data, error
+
     @loader.command()
     async def github(self, message: Message):
         """[username] - Show a GitHub profile"""
@@ -242,21 +492,7 @@ class GitHubMod(loader.Module):
             await utils.answer(message, self.strings["bad_user"].format(utils.escape_html(username)))
             return
 
-        data, error, limited = await self._api(f"/users/{username}")
-        if limited:
-            try:
-                response = await utils.run_sync(
-                    _web_request, f"https://github.com/{username}"
-                )
-                if response.status_code == 404:
-                    data = None
-                elif response.status_code == 200:
-                    data = _parse_user_html(response.text, username)
-                else:
-                    data = None
-                    error = self.strings["network_error"]
-            except requests.RequestException:
-                error = self.strings["rate_limit"]
+        data, error = await self._get_user(username)
         if error:
             await utils.answer(message, error)
             return
@@ -267,35 +503,25 @@ class GitHubMod(loader.Module):
             )
             return
 
+        readme = await self._fetch_readme(username, username)
         esc = utils.escape_html
-        lines = []
-        name = data.get("name")
-        header = f"<b>{esc(name)}</b> (@{esc(data.get('login') or username)})" if name else f"<b>@{esc(data.get('login') or username)}</b>"
-        lines.append(header)
+        caption = f"<b>{esc(data.get('name') or username)}</b> (@{esc(data.get('login') or username)})"
         if bio := data.get("bio"):
-            lines.append(f"<i>{esc(bio)}</i>")
-        lines.append("")
-        stats = []
-        if data.get("public_repos") is not None:
-            stats.append(f"📦 Repos: <b>{data['public_repos']}</b>")
-        if data.get("followers") is not None:
-            stats.append(f"👥 Followers: <b>{data['followers']}</b>")
-        if data.get("following") is not None:
-            stats.append(f"➡️ Following: <b>{data['following']}</b>")
-        if stats:
-            lines.append(" · ".join(stats))
-        if company := data.get("company"):
-            lines.append(f"🏢 {esc(company)}")
-        if location := data.get("location"):
-            lines.append(f"📍 {esc(location)}")
-        if blog := data.get("blog"):
-            link = blog if blog.startswith(("http://", "https://")) else f"https://{blog}"
-            lines.append(f"🔗 <a href=\"{esc(link)}\">{esc(blog)}</a>")
-        if created := data.get("created_at"):
-            lines.append(f"🗓 Joined: <b>{esc(str(created)[:10])}</b>")
-        lines.append(f"\n🔗 <a href=\"{esc(data.get('html_url') or '')}\">github.com/{esc(data.get('login') or username)}</a>")
+            caption += f"\n<i>{esc(bio)}</i>"
 
-        await utils.answer(message, "\n".join(lines))
+        await self.inline.form(
+            text=self.strings["menu_user"].format(
+                esc(data.get("login") or username),
+                "GitHub profile",
+            ),
+            message=message,
+            reply_markup=self._shot_markup(
+                data.get("html_url") or f"https://github.com/{username}",
+                caption,
+                username if readme else None,
+                username if readme else None,
+            ),
+        )
 
     @loader.command()
     async def ghrepo(self, message: Message):
@@ -317,21 +543,8 @@ class GitHubMod(loader.Module):
             )
             return
 
-        data, error, limited = await self._api(f"/repos/{parts[0]}/{parts[1]}")
-        if limited:
-            try:
-                response = await utils.run_sync(
-                    _web_request, f"https://github.com/{parts[0]}/{parts[1]}"
-                )
-                if response.status_code == 404:
-                    data = None
-                elif response.status_code == 200:
-                    data = _parse_repo_html(response.text, parts[0], parts[1])
-                else:
-                    data = None
-                    error = self.strings["network_error"]
-            except requests.RequestException:
-                error = self.strings["rate_limit"]
+        owner, name = parts
+        data, error = await self._get_repo(owner, name)
         if error:
             await utils.answer(message, error)
             return
@@ -342,33 +555,25 @@ class GitHubMod(loader.Module):
             )
             return
 
+        readme = await self._fetch_readme(owner, name)
         esc = utils.escape_html
-        lines = [f"<b>{esc(data.get('full_name') or repo)}</b>"]
+        full_name = data.get("full_name") or repo
+        caption = f"<b>{esc(full_name)}</b>"
         if data.get("private"):
-            lines[0] += " " + utils.get_brand_emoji("lock")
-        if data.get("archived"):
-            lines[0] += " 🗄 archived"
-        if data.get("fork"):
-            lines[0] += " 🍴 fork"
+            caption += " " + utils.get_brand_emoji("lock")
         if description := data.get("description"):
-            lines.append(f"<i>{esc(description)}</i>")
-        lines.append("")
-        lines.append(
-            f"⭐ Stars: <b>{data.get('stargazers_count', 0)}</b> · "
-            f"🍴 Forks: <b>{data.get('forks_count', 0)}</b> · "
-            f"👁 Watchers: <b>{data.get('subscribers_count') or data.get('watchers_count', 0)}</b>"
-            + (
-                f" · ❗ Issues: <b>{data['open_issues_count']}</b>"
-                if data.get("open_issues_count") is not None
-                else ""
-            )
-        )
-        if language := data.get("language"):
-            lines.append(f"💻 Language: <b>{esc(language)}</b>")
-        if (license_info := data.get("license")) and license_info.get("spdx_id"):
-            lines.append(f"📄 License: <b>{esc(license_info['spdx_id'])}</b>")
-        if updated := data.get("pushed_at") or data.get("updated_at"):
-            lines.append(f"🕒 Updated: <b>{esc(str(updated)[:10])}</b>")
-        lines.append(f"\n🔗 <a href=\"{esc(data.get('html_url') or '')}\">github.com/{esc(repo)}</a>")
+            caption += f"\n<i>{esc(description)}</i>"
 
-        await utils.answer(message, "\n".join(lines))
+        await self.inline.form(
+            text=self.strings["menu_repo"].format(
+                esc(full_name),
+                "GitHub repository",
+            ),
+            message=message,
+            reply_markup=self._shot_markup(
+                data.get("html_url") or f"https://github.com/{owner}/{name}",
+                caption,
+                owner if readme else None,
+                name if readme else None,
+            ),
+        )
